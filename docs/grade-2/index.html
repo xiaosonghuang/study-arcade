@@ -1424,6 +1424,25 @@ figure {
   padding: 0 0.55rem 0.25rem;
   font-weight: 600;
 }
+.videoLinks {
+  list-style: none;
+  padding: 0;
+  margin: 0.75rem 0;
+  display: grid;
+  gap: 0.65rem;
+}
+.videoLinks li {
+  padding: 0.6rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: #f8f9f3;
+}
+.videoLinks .download {
+  min-height: 36px;
+}
+.videoLinks .caption {
+  margin-top: 0.15rem;
+}
 @media (max-width: 520px) {
   .boxDiagrams {
     grid-template-columns: 1fr;
@@ -4791,6 +4810,53 @@ const BOX_STEPS = [
     "Point to the meadow, move or point to Persephone, then show the change in the plants. Ask a listener what changed and why. Add your title where they can see it. Write your own paragraph to go with the box.",
   ],
 ];
+const BOX_VIDEOS = [
+  [
+    "Howcast · How to make a diorama",
+    "https://www.youtube.com/watch?v=_DJKyM3JIAI",
+    "Turning a shoebox on its side, setting a backdrop, and standing paper figures up front.",
+  ],
+  [
+    "T Does Cool Stuff · Shoebox diorama step by step",
+    "https://www.youtube.com/watch?v=fEKDGHt2404",
+    "Kid-friendly walkthrough: ground floor (2:08) and layering pieces from back to front (2:42).",
+  ],
+  [
+    "Fitzwilliam Museum · The story of Demeter and Persephone",
+    "https://fitzmuseum.cam.ac.uk/learn-with-us/the-story-of-demeter-and-persephone",
+    "Short museum retelling with art clues for the characters and the changing seasons.",
+  ],
+  [
+    "Finished Demeter and Persephone diorama photo",
+    "https://goddessinateapot.com/2009/03/15/the-reunion-of-demeter-and-persephone-a-moment-in-peeps/",
+    "One example of a finished reunion scene to spark ideas without copying.",
+  ],
+];
+function shoeboxVideos() {
+  const items = BOX_VIDEOS.map(
+    ([label, url, note]) =>
+      '<li><a class="download" target="_blank" rel="noopener noreferrer" href="' +
+      url +
+      '">' +
+      esc(label) +
+      ' (opens a new tab)</a><p class="caption">' +
+      esc(note) +
+      "</p></li>",
+  ).join("");
+  return (
+    '<details class="panel"><summary>Watch a shoebox build (optional)</summary>' +
+    "<h3>Before you watch</h3>" +
+    "<p>Watch how the builder puts faraway things on the back wall and places smaller figures closer to the open front. What belongs in the back of your box, and what will stand out front?</p>" +
+    '<ul class="videoLinks">' +
+    items +
+    "</ul>" +
+    "<h3>Afterward</h3>" +
+    "<p>Try standing one scrap-paper figure with a folded foot in front of your meadow before gluing anything down.</p>" +
+    "<h3>Try it offline</h3>" +
+    "<p>No internet? Use the three pictures above: lay the box on its long side, prop your meadow on the back wall, and tape a folded L-tab under one paper figure.</p>" +
+    "</details>"
+  );
+}
 function familyHandout(key) {
   const photo = familyPack?.handout?.[key];
   if (!photo) return "";
@@ -4891,6 +4957,7 @@ function shoeboxRoom() {
     '</div><ol class="boxSteps">' +
     steps +
     "</ol></section>" +
+    shoeboxVideos() +
     '<section class="panel green"><h2>A job for each of you</h2><p><b>Grown-up</b> · Steady the box, cut thick cardboard if needed, and help tape the first folded foot.</p><p><b>Storyteller</b> · Choose the scene, draw the characters, place them, and tell the story. Ask your listener, “What did you see change in my meadow?”</p></section>' +
     '<section class="panel"><h2>From my box to my paragraph</h2><p>Say the title. Point to the characters and the setting. Tell what happens in order. Finish by explaining why the seasons change <em>in this myth</em>.</p>' +
     familyHandout("directions") +
