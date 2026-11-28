@@ -22,6 +22,7 @@ const renderers = {
   history: historyLesson,
 };
 function render() {
+  if (state.route !== "shoebox") stopBoxPlay();
   menu();
   $("#main").innerHTML = renderers[state.route]();
   document.title =
@@ -153,6 +154,7 @@ function act(action, v, target) {
     i = state.positions[k];
   if (trailAction(action, v, target)) return;
   if (extraAction(action, v, target)) return;
+  if (shoeboxAction(action, v, target)) return;
   switch (action) {
     case "day":
       state.day = n;
