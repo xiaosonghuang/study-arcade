@@ -77,6 +77,7 @@ function initial() {
     objects: 0,
     daysDone: [],
     tasks: [],
+    mandarin: freshMandarin(),
   };
 }
 const validRoutes = new Set([
@@ -85,6 +86,7 @@ const validRoutes = new Set([
   "checkin",
   "basket",
   "shoebox",
+  "mandarin",
 ]);
 const cleanList = (v, max) =>
   Array.isArray(v)
@@ -162,6 +164,7 @@ function restore(raw) {
     s.properties[i] = cleanList(obj.properties?.[i], PROPS.length);
   restoreActivities(s, obj);
   s.trail = cleanTrail(obj.trail);
+  s.mandarin = cleanMandarin(obj.mandarin);
   return s;
 }
 let state = initial(),
@@ -270,6 +273,7 @@ function menu() {
     ["home", "Home"],
     ["studio", "Project studio"],
     ["practice", "Practice"],
+    ["mandarin", "Mandarin 中文"],
     ["checks", "Readiness"],
     ["explore", "Explore"],
   ];

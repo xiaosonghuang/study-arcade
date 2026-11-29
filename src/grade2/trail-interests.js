@@ -67,6 +67,14 @@ const TRAIL_INTERESTS = {
       discuss:
         "Water soaks into the towel. On clean glass it sits on the surface. Over time it can evaporate into the air. Ask which observations you can see and which explanation you infer.",
     },
+    mandarin: {
+      prompt:
+        "A mystery note on the door says “开门，看书！” Use the four characters to crack the clue. Which two characters tell you what action to do first?",
+      nudge:
+        "Split the message into two pairs: 开门 (kāimén) and 看书 (kànshū). Say both aloud in Mandarin!",
+      discuss:
+        "开门 means open the door, and 看书 means read a book. Have the detective write their own secret two-word Mandarin clue on scrap paper.",
+    },
   },
   art: {
     title: "Art & making",
@@ -136,6 +144,14 @@ const TRAIL_INTERESTS = {
       discuss:
         "Use equal strips, the same gap and matching counters placed in the same spot. Count how many each holds before it sags. Ask what you would do if two tries gave different results.",
     },
+    mandarin: {
+      prompt:
+        "Turn three picture characters — 山 (mountain), 水 (water), and 花 (flower) — into mini picture-art cards! Draw the real scene lightly behind each character so the strokes match the picture.",
+      nudge:
+        "Make the three peaks of 山 fit a hill, the middle drop of 水 flow like a stream, and 艹 sprout at the top of 花.",
+      discuss:
+        "Ask someone to guess each character from your drawing, then practice writing the clean strokes beside your art.",
+    },
   },
   nature: {
     title: "Animals & nature",
@@ -204,6 +220,14 @@ const TRAIL_INTERESTS = {
       discuss:
         "The first root grew 3 units and the second grew 2. The longest root at the end had the smaller change. A ruler and dated drawings would make the next measurements easier to compare.",
     },
+    mandarin: {
+      prompt:
+        "Draw a two-season nature card with 春天 (spring) on one side and 冬天 (winter) on the other. Label two things you know in Mandarin on each side — like 花, 草, 日, or 水!",
+      nudge:
+        "Notice the warm sun 日 hiding at the bottom of 春, and the two chilly ice drops at the bottom of 冬.",
+      discuss:
+        "Say one Mandarin sentence about your spring side and one about your winter side while pointing to the characters you wrote.",
+    },
   },
   space: {
     title: "Space",
@@ -271,6 +295,14 @@ const TRAIL_INTERESTS = {
         "Think about what to mark each time and what should stay in the same place.",
       discuss:
         "Trace the shadow and write the time beside each tracing while keeping the pencil fixed. The Sun appears in different parts of the sky as Earth turns. Ask what you could compare on a second sunny day.",
+    },
+    mandarin: {
+      prompt:
+        "Design a Moon-Post badge using four sky characters: 天 (sky), 日 (sun), 月 (moon), and 上 (up). Read “天上有大日和大月” aloud in Mandarin and draw what it describes!",
+      nudge:
+        "Check the inside bars: 日 has one middle line, while 月 curves like a crescent with two lines inside.",
+      discuss:
+        "Ask how combining 上 with 天 gives 天上 (in the sky), and try inventing one more Mandarin space sign like 火山 (volcano on Mars!).",
     },
   },
 };

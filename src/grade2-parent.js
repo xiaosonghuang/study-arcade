@@ -7,6 +7,7 @@ const gradeSkills = {
   words: "Spelling and vocabulary",
   writing: "Writing revision",
   science: "Science",
+  mandarin: "Mandarin reading & writing",
 };
 const paperNames = [
   "Poster or diorama made",
@@ -29,6 +30,8 @@ const advice = {
     "Read one sentence aloud and ask her to add a detail that helps the reader see it.",
   science:
     "Ask what she would change and what she would keep the same in a fair test.",
+  mandarin:
+    "Point to two familiar characters from her Mandarin deck, hide Pinyin, and ask her to use each word in an everyday spoken sentence.",
 };
 const gradeLevels = ["tried", "helped", "independent"];
 function gradeRecord(row) {
@@ -74,6 +77,34 @@ function gradeRecord(row) {
         id,
       ),
   );
+  const mRaw = s.mandarin;
+  const mandarin =
+    mRaw && typeof mRaw === "object"
+      ? {
+          known:
+            Number.isInteger(mRaw.known) && mRaw.known >= 0 && mRaw.known <= 200
+              ? mRaw.known
+              : 0,
+          traced:
+            Number.isInteger(mRaw.traced) &&
+            mRaw.traced >= 0 &&
+            mRaw.traced <= 200
+              ? mRaw.traced
+              : 0,
+          matched:
+            Number.isInteger(mRaw.matched) &&
+            mRaw.matched >= 0 &&
+            mRaw.matched <= 200
+              ? mRaw.matched
+              : 0,
+          stories:
+            Number.isInteger(mRaw.stories) &&
+            mRaw.stories >= 0 &&
+            mRaw.stories <= 50
+              ? mRaw.stories
+              : 0,
+        }
+      : null;
   return {
     grade2: true,
     id: row.id,
@@ -83,6 +114,7 @@ function gradeRecord(row) {
     reviews,
     earlier,
     steps: numbers(s.steps, 6),
+    mandarin,
   };
 }
 function gradeOverview(records) {
@@ -103,7 +135,8 @@ function gradeOverview(records) {
     reviews = {},
     marks = {},
     earlier = new Set(),
-    steps = new Set();
+    steps = new Set(),
+    mandarin = { known: 0, traced: 0, matched: 0, stories: 0 };
   for (const r of records) {
     for (const [k, v] of Object.entries(r.marks))
       if (gradeLevels.indexOf(v) > gradeLevels.indexOf(marks[k])) marks[k] = v;
@@ -115,6 +148,10 @@ function gradeOverview(records) {
         if (!out[k] || v.at > out[k].at) out[k] = v;
     add(earlier, r.earlier);
     add(steps, r.steps);
+    if (r.mandarin) {
+      for (const mk of ["known", "traced", "matched", "stories"])
+        mandarin[mk] = Math.max(mandarin[mk], r.mandarin[mk] || 0);
+    }
   }
   const last = Math.max(...records.map((r) => r.received)),
     date = new Date();
@@ -228,6 +265,22 @@ function gradeOverview(records) {
           " still working",
       ),
     );
+    if (k === "mandarin") {
+      card.append(
+        h(
+          "p",
+          mandarin.known +
+            " read · " +
+            mandarin.traced +
+            " traced · " +
+            mandarin.matched +
+            " matched · " +
+            mandarin.stories +
+            " stories",
+          "detail",
+        ),
+      );
+    }
     if (reviews[k]?.due)
       card.append(
         h(

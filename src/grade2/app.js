@@ -5,6 +5,7 @@ const renderers = {
   basket: reviewBasket,
   studio,
   shoebox: shoeboxRoom,
+  mandarin: mandarinRoom,
   practice,
   explore,
   family,
@@ -23,6 +24,7 @@ const renderers = {
 };
 function render() {
   if (state.route !== "shoebox") stopBoxPlay();
+  if (state.route !== "mandarin") stopMandarinMedia();
   menu();
   $("#main").innerHTML = renderers[state.route]();
   document.title =
@@ -32,6 +34,7 @@ function render() {
     " · Thanksgiving Navigator";
   save();
   if (state.route === "family") gradeSync.refreshUI();
+  if (state.route === "mandarin") initMandarinCanvas();
 }
 function address(route) {
   if (location.hash === "#" + route) return;
@@ -155,6 +158,7 @@ function act(action, v, target) {
   if (trailAction(action, v, target)) return;
   if (extraAction(action, v, target)) return;
   if (shoeboxAction(action, v, target)) return;
+  if (mandarinAction(action, v, target)) return;
   switch (action) {
     case "day":
       state.day = n;

@@ -9,7 +9,7 @@ function practice() {
       "Practice",
       "Choose one short activity. You can come back for a different one tomorrow.",
     ) +
-    `<div class="sectionHead"><h2>Learning trails</h2></div>${trailShelf()}<div class="sectionHead"><h2>Play with numbers</h2></div><div class="grid">${["trade", "facts", "stories", "preview"].map((k) => lessonTile(k, "warm")).join("")}</div><div class="sectionHead"><h2>Read, write & tell</h2></div><div class="grid">${["clue", "books", "words", "memory"].map((k) => lessonTile(k, "lilac")).join("")}</div>`
+    `<div class="sectionHead"><h2>Learning trails</h2></div>${trailShelf()}<div class="sectionHead"><h2>Mandarin reading &amp; writing</h2></div><div class="grid">${tile("Mandarin studio 中文", "Listen, trace characters in a 米字格 grid, and read everyday mini-stories.", "文", "mandarin", "rose")}</div><div class="sectionHead"><h2>Play with numbers</h2></div><div class="grid">${["trade", "facts", "stories", "preview"].map((k) => lessonTile(k, "warm")).join("")}</div><div class="sectionHead"><h2>Read, write & tell</h2></div><div class="grid">${["clue", "books", "words", "memory"].map((k) => lessonTile(k, "lilac")).join("")}</div>`
   );
 }
 function explore() {

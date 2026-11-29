@@ -33,6 +33,7 @@ function gradeSnapshot() {
     reviews,
     earlier,
     steps: state.finished.slice().sort(),
+    mandarin: zhMasterySummary(),
   };
 }
 const gradeSync = createReportSync({

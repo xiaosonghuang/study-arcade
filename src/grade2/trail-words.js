@@ -562,4 +562,133 @@ const TRAIL_WORDS = {
         "Which clue makes the reveal feel earned while keeping it a surprise? This is a Grade 3 peek at linking details across a paragraph.",
     },
   },
+  mandarin: {
+    title: "Mandarin characters 中文",
+    teaser: "Turn everyday Mandarin words you speak into characters you can read.",
+    why: "You already know thousands of Mandarin words by ear. Spotting picture shapes and radical clues (偏旁) turns sounds you know into characters you can read and write.",
+    example: {
+      prompt:
+        "Look at three everyday words you already say: 花 (flower), 草 (grass), and 吃 (eat). How can your eyes tell which two belong to the plant family?",
+      steps: [
+        "Look at the top of 花 and 草. Both wear the same little roof: 艹 (the grass radical, like two tiny sprouts).",
+        "Now look at the left side of 吃 (eat) and 喝 (drink). Both share a square box 口 — an open mouth!",
+        "Try one more picture clue: 看 (look/read) puts a hand 手 above an eye 目, just like shading your eyes to look far away.",
+        "When you meet a new Mandarin character, ask two questions: What familiar part (radical) gives a meaning clue? What everyday word do I already say that fits?",
+      ],
+      takeaway:
+        "Radicals work like clue tags: 艹 hints at plants (花, 草), 口 hints at mouth actions (吃, 喝), and 女 hints at female/family words (妈, 她, 好).",
+    },
+    guide: [
+      {
+        prompt:
+          "You already say “喝水” (drink water) and “吃饭” (eat). Which radical clue sits on the left side of both 吃 and 喝?",
+        choices: ["口 (mouth)", "艹 (grass top)", "山 (mountain)"],
+        correct: 0,
+        hint: "Which part of your body do you use to eat and drink?",
+        explain:
+          "口 (mouth) sits on the left of 吃 and 喝 because both actions use your mouth.",
+        miss: [
+          "",
+          "艹 sits on top of plant words like 花 and 草. Look at the square box on the left of 吃 and 喝.",
+          "山 means mountain. Look at the little square on the left of 吃 and 喝.",
+        ],
+      },
+      {
+        prompt:
+          "Two characters look almost alike: 日 (sun) and 目 (eye). How can your eyes tell 目 (eye) from 日 (sun)?",
+        choices: [
+          "目 has two lines inside, while 日 has one line inside.",
+          "目 is round with no lines.",
+          "目 wears 艹 on top.",
+        ],
+        correct: 0,
+        hint: "Count the short horizontal lines inside 日 and inside 目.",
+        explain:
+          "日 has one middle bar, while 目 has two bars inside — and you can spot 目 at the bottom of 看 (look)!",
+        miss: [
+          "",
+          "Both characters have neat straight sides. Count the short lines across the middle of each one.",
+          "艹 belongs to plant characters like 花 and 草. Count the lines inside 日 and 目 instead.",
+        ],
+      },
+    ],
+    solo: [
+      {
+        prompt:
+          "Look at three nature characters: 天 (sky), 大 (big), and 人 (person). Which one adds a top sky line right over 大?",
+        choices: ["人", "大", "天"],
+        correct: 2,
+        hint: "Picture a big person (大) with the sky stretching above their head.",
+        explain:
+          "天 places one high line above 大 — the sky above a person! You see it in 春天 (spring) and 今天 (today).",
+        miss: [
+          "人 is the walking person with two strokes. Which character builds on 大 with an extra top line?",
+          "大 is a person stretching their arms wide. Add one more line on top for the sky.",
+          "",
+        ],
+      },
+      {
+        prompt:
+          "In spoken Mandarin, 他 (he) and 她 (she) sound identical: tā! Which radical on the left tells a reader to read 她 as “she”?",
+        choices: ["亻 (person)", "女 (woman)", "口 (mouth)"],
+        correct: 1,
+        hint: "Compare the left side of 妈 (mom) and 她 (she).",
+        explain:
+          "女 on the left shows female/family words like 她 and 妈, while 亻 sits on the left of 他 and 你.",
+        miss: [
+          "亻 sits on the left of 他 (he) and 你 (you). Look at the left side of 她 and 妈.",
+          "",
+          "口 means mouth, as in 吃 and 喝. Check the left side of 她.",
+        ],
+      },
+      {
+        prompt:
+          "You know 火 (fire) and 山 (mountain). If you put them together as 火山, which everyday Mandarin word can you now read?",
+        choices: ["Volcano (huǒshān)", "Ice cream", "Backpack"],
+        correct: 0,
+        hint: "Say “huǒ” + “shān” aloud — a mountain with fire inside!",
+        explain:
+          "Fire + mountain = 火山 (volcano)! Combining characters you know unlocks dozens of everyday words you already say.",
+        miss: [
+          "",
+          "Think about the two parts: 火 means fire and 山 means mountain. Say huǒshān aloud.",
+          "Backpack is 书包 (book + bag). Say 火 (huǒ) + 山 (shān) together.",
+        ],
+      },
+      {
+        prompt:
+          "You know 开 (open) and 心 (heart). What everyday feeling word do you read when they sit side by side as 开心?",
+        choices: ["Sleepy", "Happy (kāixīn)", "Cold"],
+        correct: 1,
+        hint: "Say “kāi” + “xīn” aloud — an open heart!",
+        explain:
+          "开 (open) + 心 (heart) = 开心 (happy)! Your spoken Mandarin already knows this word — now your eyes know it too.",
+        miss: [
+          "Say the two sounds aloud: 开 (kāi) + 心 (xīn). What feeling is kāixīn?",
+          "",
+          "Say 开 (kāi) + 心 (xīn) aloud! An open heart means happy.",
+        ],
+      },
+    ],
+    stretch: {
+      prompt:
+        "Be a Mandarin word builder! Use characters you know — 大, 小, 山, 水, 火, 花, 开, 门, 心, 书, 看, 吃 — to build at least 4 real two-character words you say at home. Write them on paper and read each one in a full Mandarin sentence!",
+      hints: [
+        "Try pairing 开 with 门, 心, or 花.",
+        "Try pairing 小 or 大 with 手, 人, 花, or 山.",
+      ],
+      discuss:
+        "Possible words include 开门, 开心, 开花, 火山, 看书, 大人, 小花, 小手, 吃水/喝水. Ask the storyteller to explain how each single character helps the two-character word make sense.",
+    },
+    preview: {
+      prompt:
+        "Preview how Chinese builds word families! Take one radical — 艹 (plant), 口 (mouth), or 女 (woman/family) — and brainstorm 3 spoken Mandarin words that might wear that radical. Look them up together and check which ones actually match!",
+      hints: [
+        "For 口, think of things a mouth does: 吃, 喝, 叫, 唱, 吹.",
+        "For 艹, think of plants and foods: 花, 草, 茶, 菜, 苹果.",
+      ],
+      discuss:
+        "Noticing radical families turns memorizing single characters into recognizing whole patterns — a core Grade 3 Chinese literacy leap.",
+    },
+  },
 };

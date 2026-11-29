@@ -1768,8 +1768,221 @@ figure {
   .anim-pop,
   .anim-bounce,
   .anim-ltab,
-  .anim-lid {
+  .anim-lid,
+  .zhStrokeAnim {
     animation: none;
+  }
+}
+.hanzi {
+  font-family:
+    "PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei",
+    "Source Han Sans SC", sans-serif;
+}
+.zhCharGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+  gap: 0.5rem;
+  margin: 0.75rem 0;
+}
+.zhCharTile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 0.35rem;
+  min-height: 68px;
+  border-radius: 0.85rem;
+  background: #fffdf8;
+}
+.zhCharTile .hanzi {
+  font-size: 1.85rem;
+  line-height: 1.15;
+  font-weight: 600;
+}
+.zhCharTile small {
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+.zhCharTile.done {
+  border-color: #88ab8c;
+}
+.zhTick {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  font-style: normal;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--moss);
+}
+.zhMeetGrid,
+.zhWriteGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+.zhWriteGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.zhBigCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.mizige {
+  width: 210px;
+  height: 210px;
+  display: grid;
+  place-items: center;
+  border: 2px solid #b9c6b2;
+  border-radius: 0.9rem;
+  background:
+    linear-gradient(
+      to right,
+      transparent calc(50% - 0.5px),
+      #d9e0d3 calc(50% - 0.5px),
+      #d9e0d3 calc(50% + 0.5px),
+      transparent calc(50% + 0.5px)
+    ),
+    linear-gradient(
+      to bottom,
+      transparent calc(50% - 0.5px),
+      #d9e0d3 calc(50% - 0.5px),
+      #d9e0d3 calc(50% + 0.5px),
+      transparent calc(50% + 0.5px)
+    ),
+    #fffdf7;
+}
+.zhHeroChar {
+  font-size: 6.4rem;
+  line-height: 1;
+  color: var(--dark);
+}
+.pinyin {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--moss);
+  margin: 0.55rem 0 0.1rem;
+}
+.zhGloss {
+  font-size: 1.05rem;
+  color: var(--muted);
+  margin: 0 0 0.4rem;
+}
+.zhSentence {
+  font-family:
+    "PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei",
+    sans-serif;
+  font-size: 1.35rem;
+  line-height: 1.5;
+  color: var(--ink);
+  margin-bottom: 0.25rem;
+}
+.zhPhraseBox {
+  margin-top: 0.85rem;
+}
+.zhWordChip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  border-radius: 999px;
+  padding: 0.45rem 0.9rem;
+  background: #fffdf8;
+}
+.zhWordChip .hanzi {
+  font-size: 1.15rem;
+}
+.zhWordChip small {
+  color: var(--muted);
+  font-weight: 500;
+}
+.zhWriteHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.85rem;
+}
+.zhWriteHead h2 {
+  margin-bottom: 0.2rem;
+}
+.zhSvg {
+  display: block;
+  width: min(300px, 100%);
+  height: auto;
+}
+@keyframes zhDraw {
+  from {
+    stroke-dasharray: 220;
+    stroke-dashoffset: 220;
+  }
+  to {
+    stroke-dasharray: 220;
+    stroke-dashoffset: 0;
+  }
+}
+.zhStrokeAnim {
+  animation: zhDraw 0.7s ease-out forwards;
+}
+.zhPadWrap {
+  width: min(320px, 100%);
+  aspect-ratio: 1;
+  border-radius: 0.9rem;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #fffdf7;
+}
+#zhCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+}
+.zhQuizChoices {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0.9rem 0;
+}
+.zhChoiceCard {
+  display: grid;
+  place-items: center;
+  min-height: 112px;
+  border-radius: 1rem;
+  background: #fffdf8;
+}
+.zhChoiceCard .hanzi {
+  font-size: 3.4rem;
+  line-height: 1;
+}
+.zhStoryLine {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.zhStoryLine:last-child {
+  border-bottom: 0;
+}
+.zhStoryText p {
+  margin: 0.15rem 0;
+}
+@media (max-width: 780px) {
+  .zhMeetGrid,
+  .zhWriteGrid {
+    grid-template-columns: 1fr;
+  }
+  .zhStoryLine {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
 @media (max-width: 520px) {
@@ -3830,6 +4043,135 @@ const TRAIL_WORDS = {
         "Which clue makes the reveal feel earned while keeping it a surprise? This is a Grade 3 peek at linking details across a paragraph.",
     },
   },
+  mandarin: {
+    title: "Mandarin characters 中文",
+    teaser: "Turn everyday Mandarin words you speak into characters you can read.",
+    why: "You already know thousands of Mandarin words by ear. Spotting picture shapes and radical clues (偏旁) turns sounds you know into characters you can read and write.",
+    example: {
+      prompt:
+        "Look at three everyday words you already say: 花 (flower), 草 (grass), and 吃 (eat). How can your eyes tell which two belong to the plant family?",
+      steps: [
+        "Look at the top of 花 and 草. Both wear the same little roof: 艹 (the grass radical, like two tiny sprouts).",
+        "Now look at the left side of 吃 (eat) and 喝 (drink). Both share a square box 口 — an open mouth!",
+        "Try one more picture clue: 看 (look/read) puts a hand 手 above an eye 目, just like shading your eyes to look far away.",
+        "When you meet a new Mandarin character, ask two questions: What familiar part (radical) gives a meaning clue? What everyday word do I already say that fits?",
+      ],
+      takeaway:
+        "Radicals work like clue tags: 艹 hints at plants (花, 草), 口 hints at mouth actions (吃, 喝), and 女 hints at female/family words (妈, 她, 好).",
+    },
+    guide: [
+      {
+        prompt:
+          "You already say “喝水” (drink water) and “吃饭” (eat). Which radical clue sits on the left side of both 吃 and 喝?",
+        choices: ["口 (mouth)", "艹 (grass top)", "山 (mountain)"],
+        correct: 0,
+        hint: "Which part of your body do you use to eat and drink?",
+        explain:
+          "口 (mouth) sits on the left of 吃 and 喝 because both actions use your mouth.",
+        miss: [
+          "",
+          "艹 sits on top of plant words like 花 and 草. Look at the square box on the left of 吃 and 喝.",
+          "山 means mountain. Look at the little square on the left of 吃 and 喝.",
+        ],
+      },
+      {
+        prompt:
+          "Two characters look almost alike: 日 (sun) and 目 (eye). How can your eyes tell 目 (eye) from 日 (sun)?",
+        choices: [
+          "目 has two lines inside, while 日 has one line inside.",
+          "目 is round with no lines.",
+          "目 wears 艹 on top.",
+        ],
+        correct: 0,
+        hint: "Count the short horizontal lines inside 日 and inside 目.",
+        explain:
+          "日 has one middle bar, while 目 has two bars inside — and you can spot 目 at the bottom of 看 (look)!",
+        miss: [
+          "",
+          "Both characters have neat straight sides. Count the short lines across the middle of each one.",
+          "艹 belongs to plant characters like 花 and 草. Count the lines inside 日 and 目 instead.",
+        ],
+      },
+    ],
+    solo: [
+      {
+        prompt:
+          "Look at three nature characters: 天 (sky), 大 (big), and 人 (person). Which one adds a top sky line right over 大?",
+        choices: ["人", "大", "天"],
+        correct: 2,
+        hint: "Picture a big person (大) with the sky stretching above their head.",
+        explain:
+          "天 places one high line above 大 — the sky above a person! You see it in 春天 (spring) and 今天 (today).",
+        miss: [
+          "人 is the walking person with two strokes. Which character builds on 大 with an extra top line?",
+          "大 is a person stretching their arms wide. Add one more line on top for the sky.",
+          "",
+        ],
+      },
+      {
+        prompt:
+          "In spoken Mandarin, 他 (he) and 她 (she) sound identical: tā! Which radical on the left tells a reader to read 她 as “she”?",
+        choices: ["亻 (person)", "女 (woman)", "口 (mouth)"],
+        correct: 1,
+        hint: "Compare the left side of 妈 (mom) and 她 (she).",
+        explain:
+          "女 on the left shows female/family words like 她 and 妈, while 亻 sits on the left of 他 and 你.",
+        miss: [
+          "亻 sits on the left of 他 (he) and 你 (you). Look at the left side of 她 and 妈.",
+          "",
+          "口 means mouth, as in 吃 and 喝. Check the left side of 她.",
+        ],
+      },
+      {
+        prompt:
+          "You know 火 (fire) and 山 (mountain). If you put them together as 火山, which everyday Mandarin word can you now read?",
+        choices: ["Volcano (huǒshān)", "Ice cream", "Backpack"],
+        correct: 0,
+        hint: "Say “huǒ” + “shān” aloud — a mountain with fire inside!",
+        explain:
+          "Fire + mountain = 火山 (volcano)! Combining characters you know unlocks dozens of everyday words you already say.",
+        miss: [
+          "",
+          "Think about the two parts: 火 means fire and 山 means mountain. Say huǒshān aloud.",
+          "Backpack is 书包 (book + bag). Say 火 (huǒ) + 山 (shān) together.",
+        ],
+      },
+      {
+        prompt:
+          "You know 开 (open) and 心 (heart). What everyday feeling word do you read when they sit side by side as 开心?",
+        choices: ["Sleepy", "Happy (kāixīn)", "Cold"],
+        correct: 1,
+        hint: "Say “kāi” + “xīn” aloud — an open heart!",
+        explain:
+          "开 (open) + 心 (heart) = 开心 (happy)! Your spoken Mandarin already knows this word — now your eyes know it too.",
+        miss: [
+          "Say the two sounds aloud: 开 (kāi) + 心 (xīn). What feeling is kāixīn?",
+          "",
+          "Say 开 (kāi) + 心 (xīn) aloud! An open heart means happy.",
+        ],
+      },
+    ],
+    stretch: {
+      prompt:
+        "Be a Mandarin word builder! Use characters you know — 大, 小, 山, 水, 火, 花, 开, 门, 心, 书, 看, 吃 — to build at least 4 real two-character words you say at home. Write them on paper and read each one in a full Mandarin sentence!",
+      hints: [
+        "Try pairing 开 with 门, 心, or 花.",
+        "Try pairing 小 or 大 with 手, 人, 花, or 山.",
+      ],
+      discuss:
+        "Possible words include 开门, 开心, 开花, 火山, 看书, 大人, 小花, 小手, 吃水/喝水. Ask the storyteller to explain how each single character helps the two-character word make sense.",
+    },
+    preview: {
+      prompt:
+        "Preview how Chinese builds word families! Take one radical — 艹 (plant), 口 (mouth), or 女 (woman/family) — and brainstorm 3 spoken Mandarin words that might wear that radical. Look them up together and check which ones actually match!",
+      hints: [
+        "For 口, think of things a mouth does: 吃, 喝, 叫, 唱, 吹.",
+        "For 艹, think of plants and foods: 花, 草, 茶, 菜, 苹果.",
+      ],
+      discuss:
+        "Noticing radical families turns memorizing single characters into recognizing whole patterns — a core Grade 3 Chinese literacy leap.",
+    },
+  },
 };
 
 const TRAIL_INTERESTS = {
@@ -3901,6 +4243,14 @@ const TRAIL_INTERESTS = {
       discuss:
         "Water soaks into the towel. On clean glass it sits on the surface. Over time it can evaporate into the air. Ask which observations you can see and which explanation you infer.",
     },
+    mandarin: {
+      prompt:
+        "A mystery note on the door says “开门，看书！” Use the four characters to crack the clue. Which two characters tell you what action to do first?",
+      nudge:
+        "Split the message into two pairs: 开门 (kāimén) and 看书 (kànshū). Say both aloud in Mandarin!",
+      discuss:
+        "开门 means open the door, and 看书 means read a book. Have the detective write their own secret two-word Mandarin clue on scrap paper.",
+    },
   },
   art: {
     title: "Art & making",
@@ -3970,6 +4320,14 @@ const TRAIL_INTERESTS = {
       discuss:
         "Use equal strips, the same gap and matching counters placed in the same spot. Count how many each holds before it sags. Ask what you would do if two tries gave different results.",
     },
+    mandarin: {
+      prompt:
+        "Turn three picture characters — 山 (mountain), 水 (water), and 花 (flower) — into mini picture-art cards! Draw the real scene lightly behind each character so the strokes match the picture.",
+      nudge:
+        "Make the three peaks of 山 fit a hill, the middle drop of 水 flow like a stream, and 艹 sprout at the top of 花.",
+      discuss:
+        "Ask someone to guess each character from your drawing, then practice writing the clean strokes beside your art.",
+    },
   },
   nature: {
     title: "Animals & nature",
@@ -4037,6 +4395,14 @@ const TRAIL_INTERESTS = {
         "For each root, compare Friday with its own Monday length. Use the same person's finger as your unit each time.",
       discuss:
         "The first root grew 3 units and the second grew 2. The longest root at the end had the smaller change. A ruler and dated drawings would make the next measurements easier to compare.",
+    },
+    mandarin: {
+      prompt:
+        "Draw a two-season nature card with 春天 (spring) on one side and 冬天 (winter) on the other. Label two things you know in Mandarin on each side — like 花, 草, 日, or 水!",
+      nudge:
+        "Notice the warm sun 日 hiding at the bottom of 春, and the two chilly ice drops at the bottom of 冬.",
+      discuss:
+        "Say one Mandarin sentence about your spring side and one about your winter side while pointing to the characters you wrote.",
     },
   },
   space: {
@@ -4106,6 +4472,14 @@ const TRAIL_INTERESTS = {
       discuss:
         "Trace the shadow and write the time beside each tracing while keeping the pencil fixed. The Sun appears in different parts of the sky as Earth turns. Ask what you could compare on a second sunny day.",
     },
+    mandarin: {
+      prompt:
+        "Design a Moon-Post badge using four sky characters: 天 (sky), 日 (sun), 月 (moon), and 上 (up). Read “天上有大日和大月” aloud in Mandarin and draw what it describes!",
+      nudge:
+        "Check the inside bars: 日 has one middle line, while 月 curves like a crescent with two lines inside.",
+      discuss:
+        "Ask how combining 上 with 天 gives 天上 (in the sky), and try inventing one more Mandarin space sign like 火山 (volcano on Mars!).",
+    },
   },
 };
 
@@ -4119,8 +4493,9 @@ const PATH_ORDER = [
   "words",
   "writing",
   "science",
+  "mandarin",
 ];
-const SUBJECT_ICONS = ["✿", "±", "▦", "◇", "⌕", "Aa", "✎", "☀"];
+const SUBJECT_ICONS = ["✿", "±", "▦", "◇", "⌕", "Aa", "✎", "☀", "文"];
 const PAPER = [
   "I made my poster or diorama",
   "I wrote my paragraph",
@@ -4269,6 +4644,2165 @@ function chosenSolo(skill) {
     : (state.trail.solo + 1) % PATHS[skill].solo.length;
 }
 
+// Heritage-speaker Simplified Mandarin reading & writing deck (52 starter characters, 4 units, 4 decodable stories).
+// Stroke paths use authentic standard Simplified Chinese stroke order in a 0..100 SVG coordinate grid.
+const MANDARIN_UNITS = [
+  {
+    id: "nature",
+    title: "Unit 1 · Nature & Seasons",
+    zh: "自然与四季",
+    sub: "Picture-like characters and nature words you already say every day.",
+    chars: [
+      {
+        char: "日",
+        pinyin: "rì",
+        gloss: "sun · day",
+        radical: "日 (sun picture)",
+        story: "A round sun turned into a neat window box with one line across the middle.",
+        phrase: "今天的太阳很大，日子真好。",
+        phrasePinyin: "Jīntiān de tàiyáng hěn dà, rìzi zhēn hǎo.",
+        phraseEn: "The sun is bright today; what a great day.",
+        words: [["日子", "rìzi", "days / life"], ["生日", "shēngrì", "birthday"]],
+        distractors: ["目", "月"],
+        strokes: [
+          "M28,18 L28,84",
+          "M28,18 L72,18 L72,84",
+          "M28,50 L72,50",
+          "M28,82 L72,82",
+        ],
+      },
+      {
+        char: "月",
+        pinyin: "yuè",
+        gloss: "moon · month",
+        radical: "月 (crescent moon)",
+        story: "A tall curved crescent moon with two soft clouds crossing inside.",
+        phrase: "天上有一个大月亮。",
+        phrasePinyin: "Tiānshàng yǒu yí gè dà yuèliang.",
+        phraseEn: "There is a big moon in the sky.",
+        words: [["月亮", "yuèliang", "moon"], ["一月", "yīyuè", "January"]],
+        distractors: ["日", "目"],
+        strokes: [
+          "M32,18 L32,58 Q31,76 22,88",
+          "M32,18 L70,18 L70,84 L60,78",
+          "M33,42 L69,42",
+          "M32,62 L69,62",
+        ],
+      },
+      {
+        char: "山",
+        pinyin: "shān",
+        gloss: "mountain",
+        radical: "山 (three peaks)",
+        story: "Three mountain peaks standing side by side — start with the tall middle peak!",
+        phrase: "我们去爬高山。",
+        phrasePinyin: "Wǒmen qù pá gāoshān.",
+        phraseEn: "Let’s go climb a tall mountain.",
+        words: [["高山", "gāoshān", "tall mountain"], ["火山", "huǒshān", "volcano"]],
+        distractors: ["土", "木"],
+        strokes: [
+          "M50,16 L50,82",
+          "M22,42 L22,82 L78,82",
+          "M78,42 L78,86",
+        ],
+      },
+      {
+        char: "水",
+        pinyin: "shuǐ",
+        gloss: "water",
+        radical: "水 (flowing stream)",
+        story: "A river flowing straight down the middle with splashes leaping to each side.",
+        phrase: "请喝一杯水。",
+        phrasePinyin: "Qǐng hē yì bēi shuǐ.",
+        phraseEn: "Please drink a cup of water.",
+        words: [["喝水", "hēshuǐ", "drink water"], ["水果", "shuǐguǒ", "fruit"]],
+        distractors: ["木", "火"],
+        strokes: [
+          "M50,14 L50,84 L40,76",
+          "M18,44 L38,44 Q32,64 16,78",
+          "M78,32 Q66,44 54,52",
+          "M52,50 Q66,66 84,80",
+        ],
+      },
+      {
+        char: "火",
+        pinyin: "huǒ",
+        gloss: "fire",
+        radical: "火 (dancing flames)",
+        story: "Two little sparks on the sides and a tall flame rising like the character 人.",
+        phrase: "火山里有红红的火。",
+        phrasePinyin: "Huǒshān lǐ yǒu hónghóng de huǒ.",
+        phraseEn: "There is bright red fire inside a volcano.",
+        words: [["火山", "huǒshān", "volcano"], ["火车", "huǒchē", "train"]],
+        distractors: ["水", "人"],
+        strokes: [
+          "M24,38 L30,52",
+          "M78,34 L66,48",
+          "M50,16 Q50,58 20,86",
+          "M50,48 Q64,70 84,86",
+        ],
+      },
+      {
+        char: "木",
+        pinyin: "mù",
+        gloss: "tree · wood",
+        radical: "木 (tree trunk & branches)",
+        story: "A straight trunk with branches reaching out and roots spreading down.",
+        phrase: "山上有许多大木头。",
+        phrasePinyin: "Shānshàng yǒu xǔduō dà mùtou.",
+        phraseEn: "There is lots of big wood on the mountain.",
+        words: [["木头", "mùtou", "wood"], ["积木", "jīmù", "building blocks"]],
+        distractors: ["大", "天"],
+        strokes: [
+          "M18,38 L82,38",
+          "M50,14 L50,88",
+          "M50,38 Q36,62 18,78",
+          "M50,38 Q64,62 82,78",
+        ],
+      },
+      {
+        char: "天",
+        pinyin: "tiān",
+        gloss: "sky · day",
+        radical: "大 (person under sky)",
+        story: "A big person 大 with one high horizontal line above their head — the sky!",
+        phrase: "今天的天空真蓝。",
+        phrasePinyin: "Jīntiān de tiānkōng zhēn lán.",
+        phraseEn: "Today’s sky is so blue.",
+        words: [["今天", "jīntiān", "today"], ["春天", "chūntiān", "spring"]],
+        distractors: ["大", "人"],
+        strokes: [
+          "M26,24 L74,24",
+          "M18,46 L82,46",
+          "M50,24 Q48,60 20,86",
+          "M50,48 Q64,70 84,86",
+        ],
+      },
+      {
+        char: "土",
+        pinyin: "tǔ",
+        gloss: "earth · soil",
+        radical: "土 (sprout in ground)",
+        story: "A tiny plant pushing straight up out of the flat ground — longer line on the bottom!",
+        phrase: "小草从土里长出来。",
+        phrasePinyin: "Xiǎocǎo cóng tǔ lǐ zhǎng chūlái.",
+        phraseEn: "Little grass grows up out of the soil.",
+        words: [["泥土", "nítǔ", "soil / earth"], ["土豆", "tǔdòu", "potato"]],
+        distractors: ["十", "山"],
+        strokes: [
+          "M26,48 L74,48",
+          "M50,18 L50,80",
+          "M16,80 L84,80",
+        ],
+      },
+      {
+        char: "花",
+        pinyin: "huā",
+        gloss: "flower",
+        radical: "艹 (grass / plant top)",
+        story: "Spot the 艹 grass roof on top! Almost every plant and flower character wears 艹.",
+        phrase: "草地上开了很多花。",
+        phrasePinyin: "Cǎodì shàng kāi le hěn duō huā.",
+        phraseEn: "Lots of flowers bloomed in the meadow.",
+        words: [["开花", "kāihuā", "bloom"], ["小花", "xiǎohuā", "little flower"]],
+        distractors: ["草", "春"],
+        strokes: [
+          "M18,26 L82,26",
+          "M36,14 L36,36",
+          "M64,14 L64,36",
+          "M36,44 Q28,60 18,72",
+          "M31,58 L31,88",
+          "M78,50 Q64,62 48,68",
+          "M52,44 L52,78 Q52,86 64,86 L80,86 L82,76",
+        ],
+      },
+      {
+        char: "草",
+        pinyin: "cǎo",
+        gloss: "grass",
+        radical: "艹 (grass / plant top)",
+        story: "Grass roof 艹 on top + 早 (morning sun 日 over 十) = fresh grass in the morning sun!",
+        phrase: "小狗在草地上跑。",
+        phrasePinyin: "Xiǎogǒu zài cǎodì shàng pǎo.",
+        phraseEn: "The puppy runs on the grass.",
+        words: [["小草", "xiǎocǎo", "little grass"], ["花草", "huācǎo", "flowers & plants"]],
+        distractors: ["花", "日"],
+        strokes: [
+          "M18,22 L82,22",
+          "M36,12 L36,30",
+          "M64,12 L64,30",
+          "M28,36 L28,60",
+          "M28,36 L72,36 L72,60",
+          "M28,48 L72,48",
+          "M28,60 L72,60",
+          "M18,74 L82,74",
+          "M50,60 L50,90",
+        ],
+      },
+      {
+        char: "春",
+        pinyin: "chūn",
+        gloss: "spring",
+        radical: "日 (warm sun underneath)",
+        story: "Three green shoots above a warm shining sun 日 at the bottom — spring has arrived!",
+        phrase: "春天来了，花草都长大了。",
+        phrasePinyin: "Chūntiān lái le, huācǎo dōu zhǎngdà le.",
+        phraseEn: "Spring is here, and flowers and grass grow tall.",
+        words: [["春天", "chūntiān", "spring"], ["春风", "chūnfēng", "spring breeze"]],
+        distractors: ["冬", "天"],
+        strokes: [
+          "M26,22 L74,22",
+          "M30,34 L70,34",
+          "M18,46 L82,46",
+          "M50,12 Q44,48 16,66",
+          "M52,36 Q66,54 84,66",
+          "M34,60 L34,88",
+          "M34,60 L66,60 L66,88",
+          "M34,74 L66,74",
+          "M34,86 L66,86",
+        ],
+      },
+      {
+        char: "冬",
+        pinyin: "dōng",
+        gloss: "winter",
+        radical: "夂 + two ice drops",
+        story: "Look at the two little ice drops (丶 丶) tucked neatly at the bottom — chilly winter!",
+        phrase: "冬天很冷，天上下雪了。",
+        phrasePinyin: "Dōngtiān hěn lěng, tiānshàng xiàxuě le.",
+        phraseEn: "Winter is cold, and snow falls from the sky.",
+        words: [["冬天", "dōngtiān", "winter"], ["过冬", "guòdōng", "spend the winter"]],
+        distractors: ["春", "水"],
+        strokes: [
+          "M44,16 Q36,34 24,48",
+          "M42,26 L66,26 Q54,48 22,64",
+          "M36,36 Q56,52 80,64",
+          "M46,68 L54,75",
+          "M42,80 L58,88",
+        ],
+      },
+    ],
+  },
+  {
+    id: "numbers",
+    title: "Unit 2 · Numbers & Family",
+    zh: "数字与家人",
+    sub: "Quick wins: count 1 to 10 and read the family words you say at home.",
+    chars: [
+      {
+        char: "一",
+        pinyin: "yī",
+        gloss: "one",
+        radical: "一 (one stroke)",
+        story: "One calm horizontal line drawn smoothly from left to right.",
+        phrase: "我有一本书。",
+        phrasePinyin: "Wǒ yǒu yì běn shū.",
+        phraseEn: "I have one book.",
+        words: [["一个", "yígè", "one"], ["一天", "yìtiān", "one day"]],
+        distractors: ["二", "三"],
+        strokes: ["M18,50 L82,50"],
+      },
+      {
+        char: "二",
+        pinyin: "èr",
+        gloss: "two",
+        radical: "二 (two lines)",
+        story: "Two horizontal lines — shorter on top, longer on the bottom.",
+        phrase: "桌子上有二个苹果。",
+        phrasePinyin: "Zhuōzi shàng yǒu èr gè píngguǒ.",
+        phraseEn: "There are two apples on the table.",
+        words: [["二月", "èryuè", "February"], ["十二", "shí'èr", "twelve"]],
+        distractors: ["一", "三"],
+        strokes: ["M28,36 L72,36", "M18,66 L82,66"],
+      },
+      {
+        char: "三",
+        pinyin: "sān",
+        gloss: "three",
+        radical: "一 (three lines)",
+        story: "Three neat lines stacked up — medium, short, and longest at the bottom!",
+        phrase: "山上有三朵小花。",
+        phrasePinyin: "Shānshàng yǒu sān duǒ xiǎohuā.",
+        phraseEn: "There are three little flowers on the hill.",
+        words: [["三个", "sāngè", "three"], ["三月", "sānyuè", "March"]],
+        distractors: ["二", "五"],
+        strokes: ["M26,28 L74,28", "M32,50 L68,50", "M18,74 L82,74"],
+      },
+      {
+        char: "四",
+        pinyin: "sì",
+        gloss: "four",
+        radical: "囗 (box frame)",
+        story: "Draw the window frame, put the two little curtains inside, then close the bottom!",
+        phrase: "一年有四个季节。",
+        phrasePinyin: "Yì nián yǒu sì gè jìjié.",
+        phraseEn: "One year has four seasons.",
+        words: [["四季", "sìjì", "four seasons"], ["四月", "sìyuè", "April"]],
+        distractors: ["日", "口"],
+        strokes: [
+          "M20,26 L24,78",
+          "M20,26 L80,26 L76,78",
+          "M40,26 Q38,48 30,60",
+          "M58,26 L58,54 Q58,58 68,58",
+          "M24,76 L76,76",
+        ],
+      },
+      {
+        char: "五",
+        pinyin: "wǔ",
+        gloss: "five",
+        radical: "二 (five frame)",
+        story: "Top roof, slanted pillar, middle elbow, and a wide floor line across the bottom.",
+        phrase: "我的一只手有五个手指。",
+        phrasePinyin: "Wǒ de yì zhī shǒu yǒu wǔ gè shǒuzhǐ.",
+        phraseEn: "My hand has five fingers.",
+        words: [["五个", "wǔgè", "five"], ["五月", "wǔyuè", "May"]],
+        distractors: ["三", "土"],
+        strokes: [
+          "M24,24 L76,24",
+          "M48,24 L42,78",
+          "M28,50 L68,50 L64,78",
+          "M16,78 L84,78",
+        ],
+      },
+      {
+        char: "六",
+        pinyin: "liù",
+        gloss: "six",
+        radical: "亠 (hat top)",
+        story: "A little hat on top and two legs standing wide underneath — like the 6 pomegranate seeds!",
+        phrase: "她吃了六颗种子。",
+        phrasePinyin: "Tā chī le liù kē zhǒngzi.",
+        phraseEn: "She ate six seeds.",
+        words: [["六个", "liùgè", "six"], ["六月", "liùyuè", "June"]],
+        distractors: ["大", "八"],
+        strokes: [
+          "M48,16 L53,26",
+          "M18,38 L82,38",
+          "M38,52 L22,82",
+          "M62,52 L78,82",
+        ],
+      },
+      {
+        char: "七",
+        pinyin: "qī",
+        gloss: "seven",
+        radical: "一 (two strokes)",
+        story: "One tilted bar crossed by a curved hook — just two smooth strokes!",
+        phrase: "一个星期有七天。",
+        phrasePinyin: "Yí gè xīngqī yǒu qī tiān.",
+        phraseEn: "A week has seven days.",
+        words: [["七天", "qītiān", "seven days"], ["七月", "qīyuè", "July"]],
+        distractors: ["十", "九"],
+        strokes: [
+          "M18,52 L82,42",
+          "M44,18 L44,72 Q44,82 60,82 L78,82 L80,70",
+        ],
+      },
+      {
+        char: "八",
+        pinyin: "bā",
+        gloss: "eight",
+        radical: "八 (splitting apart)",
+        story: "Two strokes opening wide like two mountain slopes — leave a small gap at the top!",
+        phrase: "我八点去上学。",
+        phrasePinyin: "Wǒ bādiǎn qù shàngxué.",
+        phraseEn: "I go to school at eight o’clock.",
+        words: [["八点", "bādiǎn", "8 o’clock"], ["八月", "bāyuè", "August"]],
+        distractors: ["人", "六"],
+        strokes: [
+          "M38,28 Q30,58 18,80",
+          "M58,24 Q68,58 84,80",
+        ],
+      },
+      {
+        char: "九",
+        pinyin: "jiǔ",
+        gloss: "nine",
+        radical: "乙 (curved hook)",
+        story: "Start with the slanted curve from top to bottom-left, then swoop across and hook up!",
+        phrase: "天上有九颗亮亮的星星。",
+        phrasePinyin: "Tiānshàng yǒu jiǔ kē liàngliàng de xīngxing.",
+        phraseEn: "There are nine bright stars in the sky.",
+        words: [["九个", "jiǔgè", "nine"], ["九月", "jiǔyuè", "September"]],
+        distractors: ["七", "人"],
+        strokes: [
+          "M46,16 Q42,60 18,84",
+          "M24,40 L64,36 L60,72 Q60,82 74,82 L84,82 L86,70",
+        ],
+      },
+      {
+        char: "十",
+        pinyin: "shí",
+        gloss: "ten",
+        radical: "十 (cross)",
+        story: "Horizontal line first, then straight vertical line down the middle — just like a plus sign!",
+        phrase: "我有十个好朋友。",
+        phrasePinyin: "Wǒ yǒu shí gè hǎo péngyou.",
+        phraseEn: "I have ten good friends.",
+        words: [["十个", "shígè", "ten"], ["十二", "shí'èr", "twelve"]],
+        distractors: ["土", "七"],
+        strokes: ["M18,46 L82,46", "M50,16 L50,86"],
+      },
+      {
+        char: "人",
+        pinyin: "rén",
+        gloss: "person",
+        radical: "人 (walking legs)",
+        story: "Two legs leaning together to walk forward — left stroke first, then right!",
+        phrase: "公园里有很多人。",
+        phrasePinyin: "Gōngyuán lǐ yǒu hěn duō rén.",
+        phraseEn: "There are many people in the park.",
+        words: [["大人", "dàrén", "grown-up"], ["家人", "jiārén", "family"]],
+        distractors: ["八", "大"],
+        strokes: [
+          "M50,18 Q42,56 20,84",
+          "M46,44 Q62,68 82,84",
+        ],
+      },
+      {
+        char: "大",
+        pinyin: "dà",
+        gloss: "big",
+        radical: "大 (arms stretched wide)",
+        story: "A person 人 stretching both arms out wide to say: “It was THIS big!”",
+        phrase: "这是一只大花猫。",
+        phrasePinyin: "Zhè shì yì zhī dà huāmāo.",
+        phraseEn: "This is a big calico cat.",
+        words: [["大人", "dàrén", "grown-up"], ["大小", "dàxiǎo", "size"]],
+        distractors: ["天", "人"],
+        strokes: [
+          "M18,42 L82,42",
+          "M50,16 Q48,58 20,86",
+          "M50,44 Q64,68 84,86",
+        ],
+      },
+      {
+        char: "小",
+        pinyin: "xiǎo",
+        gloss: "small · little",
+        radical: "小 (tiny grains)",
+        story: "Draw the middle vertical hook FIRST, then the left dot and right dot!",
+        phrase: "小鸟在树上唱歌。",
+        phrasePinyin: "Xiǎoniǎo zài shùshàng chànggē.",
+        phraseEn: "The little bird sings in the tree.",
+        words: [["小花", "xiǎohuā", "little flower"], ["小手", "xiǎoshǒu", "little hand"]],
+        distractors: ["水", "大"],
+        strokes: [
+          "M50,18 L50,84 L40,76",
+          "M30,44 L18,68",
+          "M70,44 L82,68",
+        ],
+      },
+      {
+        char: "爸",
+        pinyin: "bà",
+        gloss: "dad",
+        radical: "父 (father top)",
+        story: "父 on top means father, and 巴 underneath gives it the sound “bà”!",
+        phrase: "爸爸和我一起看书。",
+        phrasePinyin: "Bàba hé wǒ yìqǐ kànshū.",
+        phraseEn: "Dad and I read books together.",
+        words: [["爸爸", "bàba", "dad"], ["爸妈", "bàmā", "mom and dad"]],
+        distractors: ["妈", "家"],
+        strokes: [
+          "M38,14 L22,30",
+          "M62,14 L78,30",
+          "M60,24 Q44,44 20,52",
+          "M38,26 Q56,42 82,52",
+          "M30,56 L70,56 L68,72",
+          "M50,56 L50,72",
+          "M30,72 L68,72",
+          "M30,56 L30,82 Q30,88 46,88 L76,88 L78,78",
+        ],
+      },
+      {
+        char: "妈",
+        pinyin: "mā",
+        gloss: "mom",
+        radical: "女 (woman side)",
+        story: "女 on the left means woman/mother, and 马 (horse, mǎ) on the right hints at the “mā” sound!",
+        phrase: "妈妈做饭真好吃。",
+        phrasePinyin: "Māma zuòfàn zhēn hǎochī.",
+        phraseEn: "Mom’s cooking is so delicious.",
+        words: [["妈妈", "māma", "mom"], ["爸妈", "bàmā", "mom and dad"]],
+        distractors: ["她", "好"],
+        strokes: [
+          "M30,18 L20,56 L40,74",
+          "M40,36 Q34,64 16,84",
+          "M14,48 L44,42",
+          "M54,24 L78,24 L74,48",
+          "M54,24 L50,54 L82,54 L78,84 L68,78",
+          "M48,68 L84,68",
+        ],
+      },
+      {
+        char: "家",
+        pinyin: "jiā",
+        gloss: "home · family",
+        radical: "宀 (cozy roof)",
+        story: "A cozy roof 宀 covering a happy home underneath — everyone safe inside!",
+        phrase: "我爱我的家。",
+        phrasePinyin: "Wǒ ài wǒ de jiā.",
+        phraseEn: "I love my home and family.",
+        words: [["家人", "jiārén", "family"], ["回家", "huíjiā", "go home"]],
+        distractors: ["爸", "门"],
+        strokes: [
+          "M50,10 L54,20",
+          "M22,22 L20,34",
+          "M22,22 L80,22 L74,32",
+          "M30,36 L70,36",
+          "M50,36 Q38,48 24,54",
+          "M46,44 Q60,64 52,88 L42,82",
+          "M48,54 Q36,64 22,70",
+          "M52,64 Q38,76 22,84",
+          "M74,48 L60,58",
+          "M54,56 Q68,72 84,82",
+        ],
+      },
+    ],
+  },
+  {
+    id: "actions",
+    title: "Unit 3 · Everyday Actions",
+    zh: "日常动作",
+    sub: "Verbs you use all day — watch how 口 (mouth) and 目 (eye) give away the meaning!",
+    chars: [
+      {
+        char: "口",
+        pinyin: "kǒu",
+        gloss: "mouth · opening",
+        radical: "口 (open mouth)",
+        story: "A neat square open mouth! Watch for 口 hiding on the left of 吃 (eat), 喝 (drink), and 听 (listen).",
+        phrase: "我吃了一大口米饭。",
+        phrasePinyin: "Wǒ chī le yí dà kǒu mǐfàn.",
+        phraseEn: "I took a big bite of rice.",
+        words: [["门口", "ménkǒu", "doorway"], ["一口", "yìkǒu", "one bite/sip"]],
+        distractors: ["日", "目"],
+        strokes: [
+          "M26,26 L28,76",
+          "M26,26 L74,26 L72,76",
+          "M28,74 L72,74",
+        ],
+      },
+      {
+        char: "手",
+        pinyin: "shǒu",
+        gloss: "hand",
+        radical: "手 (five fingers)",
+        story: "Fingers spread out with a helpful curved thumb at the bottom.",
+        phrase: "吃饭前要洗手。",
+        phrasePinyin: "Chīfàn qián yào xǐshǒu.",
+        phraseEn: "Wash your hands before eating.",
+        words: [["小手", "xiǎoshǒu", "little hand"], ["大手", "dàshǒu", "big hand"]],
+        distractors: ["木", "目"],
+        strokes: [
+          "M68,16 Q48,22 28,24",
+          "M24,42 L76,42",
+          "M16,60 L84,60",
+          "M50,22 L50,84 L38,78",
+        ],
+      },
+      {
+        char: "目",
+        pinyin: "mù",
+        gloss: "eye",
+        radical: "目 (eye with two lines)",
+        story: "Like 日 (sun) — but with TWO horizontal lines inside! That’s why 看 (look) has 目 at the bottom.",
+        phrase: "用眼睛看清楚题目。",
+        phrasePinyin: "Yòng yǎnjing kàn qīngchu tímù.",
+        phraseEn: "Look carefully at the question with your eyes.",
+        words: [["题目", "tímù", "title / question"], ["目光", "mùguāng", "gaze"]],
+        distractors: ["日", "口"],
+        strokes: [
+          "M28,16 L28,86",
+          "M28,16 L72,16 L72,86",
+          "M28,38 L72,38",
+          "M28,60 L72,60",
+          "M28,84 L72,84",
+        ],
+      },
+      {
+        char: "吃",
+        pinyin: "chī",
+        gloss: "eat",
+        radical: "口 (mouth on left)",
+        story: "You eat with your mouth 口 — so 口 sits right on the left side!",
+        phrase: "今天中午吃什么？",
+        phrasePinyin: "Jīntiān zhōngwǔ chī shénme?",
+        phraseEn: "What are we eating for lunch today?",
+        words: [["吃饭", "chīfàn", "eat a meal"], ["好吃", "hǎochī", "delicious"]],
+        distractors: ["喝", "听"],
+        strokes: [
+          "M16,28 L16,62",
+          "M16,28 L38,28 L36,60",
+          "M16,60 L36,60",
+          "M58,14 Q52,32 42,46",
+          "M52,30 L84,30",
+          "M48,50 L74,50 Q58,72 58,82 Q58,88 72,88 L86,88 L88,78",
+        ],
+      },
+      {
+        char: "喝",
+        pinyin: "hē",
+        gloss: "drink",
+        radical: "口 (mouth on left)",
+        story: "口 (mouth) on the left + warm sun 日 on top-right — when you’re hot in the sun, your mouth wants to drink!",
+        phrase: "口渴了就多喝水。",
+        phrasePinyin: "Kǒukě le jiù duō hēshuǐ.",
+        phraseEn: "When you’re thirsty, drink plenty of water.",
+        words: [["喝水", "hēshuǐ", "drink water"], ["好喝", "hǎohē", "tasty drink"]],
+        distractors: ["吃", "听"],
+        strokes: [
+          "M14,28 L14,62",
+          "M14,28 L34,28 L32,60",
+          "M14,60 L32,60",
+          "M46,16 L46,42",
+          "M46,16 L78,16 L78,42",
+          "M46,29 L78,29",
+          "M46,42 L78,42",
+          "M52,44 Q46,54 38,62",
+          "M48,54 L84,54 L80,86 L70,80",
+          "M64,58 Q56,68 48,74",
+          "M58,66 L70,74",
+          "M44,62 L44,80 L72,80",
+        ],
+      },
+      {
+        char: "看",
+        pinyin: "kàn",
+        gloss: "look · read · watch",
+        radical: "手 + 目 (hand over eye)",
+        story: "A hand 手 shading an eye 目 to look far away — genius picture!",
+        phrase: "我喜欢看故事书。",
+        phrasePinyin: "Wǒ xǐhuan kàn gùshishū.",
+        phraseEn: "I like reading storybooks.",
+        words: [["看书", "kànshū", "read a book"], ["好看", "hǎokàn", "good-looking"]],
+        distractors: ["听", "目"],
+        strokes: [
+          "M68,14 Q48,20 28,22",
+          "M24,32 L76,32",
+          "M16,44 L84,44",
+          "M48,20 Q40,48 16,66",
+          "M34,54 L34,88",
+          "M34,54 L72,54 L72,88",
+          "M34,66 L72,66",
+          "M34,77 L72,77",
+          "M34,88 L72,88",
+        ],
+      },
+      {
+        char: "听",
+        pinyin: "tīng",
+        gloss: "listen · hear",
+        radical: "口 (mouth on left)",
+        story: "口 on the left + 斤 on the right — listen closely when someone speaks!",
+        phrase: "请你听我讲一个故事。",
+        phrasePinyin: "Qǐng nǐ tīng wǒ jiǎng yí gè gùshi.",
+        phraseEn: "Please listen to me tell a story.",
+        words: [["听见", "tīngjiàn", "hear"], ["好听", "hǎotīng", "pleasant to hear"]],
+        distractors: ["说", "吃"],
+        strokes: [
+          "M16,28 L16,62",
+          "M16,28 L38,28 L36,60",
+          "M16,60 L36,60",
+          "M78,16 Q64,24 50,28",
+          "M50,28 Q50,62 40,86",
+          "M50,46 L86,46",
+          "M70,46 L70,88",
+        ],
+      },
+      {
+        char: "说",
+        pinyin: "shuō",
+        gloss: "speak · say",
+        radical: "讠 (speech radical)",
+        story: "讠 on the left means words/talking — whenever you see 讠, someone is speaking!",
+        phrase: "我会说中文。",
+        phrasePinyin: "Wǒ huì shuō Zhōngwén.",
+        phraseEn: "I can speak Mandarin.",
+        words: [["说话", "shuōhuà", "talk"], ["听说", "tīngshuō", "heard that"]],
+        distractors: ["听", "话"],
+        strokes: [
+          "M24,18 L30,28",
+          "M14,42 L30,42 L30,76 L38,68",
+          "M50,18 L56,28",
+          "M76,16 L68,28",
+          "M48,36 L48,58",
+          "M48,36 L80,36 L78,58",
+          "M48,56 L78,56",
+          "M56,58 Q52,76 38,88",
+          "M68,58 L68,80 Q68,86 78,86 L88,86 L88,76",
+        ],
+      },
+      {
+        char: "去",
+        pinyin: "qù",
+        gloss: "go",
+        radical: "土 + 厶",
+        story: "Earth 土 on top and a little triangle path underneath — heading out to go somewhere!",
+        phrase: "明天我们去学校。",
+        phrasePinyin: "Míngtiān wǒmen qù xuéxiào.",
+        phraseEn: "Tomorrow we go to school.",
+        words: [["回去", "huíqù", "go back"], ["出去", "chūqù", "go out"]],
+        distractors: ["来", "土"],
+        strokes: [
+          "M26,32 L74,32",
+          "M50,14 L50,52",
+          "M16,52 L84,52",
+          "M50,52 L28,80 L76,74",
+          "M68,62 L82,84",
+        ],
+      },
+      {
+        char: "来",
+        pinyin: "lái",
+        gloss: "come",
+        radical: "木 (grain stalk)",
+        story: "Looks like 木 (tree) wearing two little grain seeds on its shoulders!",
+        phrase: "春天来了！",
+        phrasePinyin: "Chūntiān lái le!",
+        phraseEn: "Spring has come!",
+        words: [["回来", "huílái", "come back"], ["进来", "jìnlái", "come in"]],
+        distractors: ["去", "木"],
+        strokes: [
+          "M24,26 L76,26",
+          "M30,34 L38,44",
+          "M70,34 L62,44",
+          "M16,52 L84,52",
+          "M50,14 L50,88",
+          "M50,52 Q36,72 18,84",
+          "M50,52 Q64,72 82,84",
+        ],
+      },
+      {
+        char: "开",
+        pinyin: "kāi",
+        gloss: "open · bloom",
+        radical: "廾 (two hands opening)",
+        story: "Two hands lifting the bar off a gate — open the door (开门) or flowers bloom (开花)!",
+        phrase: "请把门打开。",
+        phrasePinyin: "Qǐng bǎ mén dǎkāi.",
+        phraseEn: "Please open the door.",
+        words: [["开门", "kāimén", "open the door"], ["开心", "kāixīn", "happy"]],
+        distractors: ["关", "天"],
+        strokes: [
+          "M24,24 L76,24",
+          "M16,50 L84,50",
+          "M38,24 Q38,66 24,86",
+          "M64,24 L64,88",
+        ],
+      },
+      {
+        char: "关",
+        pinyin: "guān",
+        gloss: "close · shut",
+        radical: "丷 + 天",
+        story: "Two little bolts on top of 天 — lock the latch and close the door (关门)!",
+        phrase: "天冷了，快关门。",
+        phrasePinyin: "Tiān lěng le, kuài guānmén.",
+        phraseEn: "It’s cold — quickly close the door.",
+        words: [["关门", "guānmén", "close the door"], ["开关", "kāiguān", "switch"]],
+        distractors: ["开", "天"],
+        strokes: [
+          "M34,16 L42,28",
+          "M68,16 L58,28",
+          "M24,38 L76,38",
+          "M16,56 L84,56",
+          "M50,38 Q46,68 20,86",
+          "M50,56 Q64,74 84,86",
+        ],
+      },
+    ],
+  },
+  {
+    id: "feelings",
+    title: "Unit 4 · Feelings & Stories",
+    zh: "心情与故事",
+    sub: "Everyday words that unlock full Mandarin sentences and mini-stories!",
+    chars: [
+      {
+        char: "我",
+        pinyin: "wǒ",
+        gloss: "I · me",
+        radical: "戈 (self)",
+        story: "One of the most useful characters in Chinese — once you know 我, you can start almost any story!",
+        phrase: "我会读中文小故事。",
+        phrasePinyin: "Wǒ huì dú Zhōngwén xiǎo gùshi.",
+        phraseEn: "I can read short Mandarin stories.",
+        words: [["我们", "wǒmen", "we / us"], ["我的", "wǒde", "my / mine"]],
+        distractors: ["你", "找"],
+        strokes: [
+          "M44,18 L22,26",
+          "M14,44 L84,40",
+          "M34,24 L34,84 L24,78",
+          "M16,66 L44,54",
+          "M58,14 Q62,62 84,84 L86,70",
+          "M78,48 Q64,68 46,80",
+          "M70,18 L80,28",
+        ],
+      },
+      {
+        char: "你",
+        pinyin: "nǐ",
+        gloss: "you",
+        radical: "亻 (person on left)",
+        story: "Person radical 亻 on the left + 小 tucked inside on the right — talking to a friend!",
+        phrase: "你好，今天开心吗？",
+        phrasePinyin: "Nǐ hǎo, jīntiān kāixīn ma?",
+        phraseEn: "Hello! Are you happy today?",
+        words: [["你好", "nǐhǎo", "hello"], ["你们", "nǐmen", "you all"]],
+        distractors: ["他", "我"],
+        strokes: [
+          "M34,16 Q26,38 14,54",
+          "M28,38 L28,88",
+          "M56,14 Q50,30 42,42",
+          "M52,30 L84,30 L76,42",
+          "M64,36 L64,84 L54,78",
+          "M50,52 L40,74",
+          "M74,52 L86,74",
+        ],
+      },
+      {
+        char: "他",
+        pinyin: "tā",
+        gloss: "he · him",
+        radical: "亻 (person on left)",
+        story: "Person 亻 on the left + 也 on the right = “he” (same spoken sound tā as 她!).",
+        phrase: "他是我的好朋友。",
+        phrasePinyin: "Tā shì wǒ de hǎo péngyou.",
+        phraseEn: "He is my good friend.",
+        words: [["他们", "tāmen", "they"], ["他的", "tāde", "his"]],
+        distractors: ["她", "你"],
+        strokes: [
+          "M32,16 Q24,40 14,54",
+          "M26,38 L26,88",
+          "M38,48 L82,36 L78,66 L70,60",
+          "M62,18 L62,68",
+          "M48,30 L48,78 Q48,86 64,86 L84,86 L86,74",
+        ],
+      },
+      {
+        char: "她",
+        pinyin: "tā",
+        gloss: "she · her",
+        radical: "女 (woman on left)",
+        story: "Same right half 也 and same spoken sound “tā” — swap 亻 for 女 to read “she”!",
+        phrase: "她喜欢画小花。",
+        phrasePinyin: "Tā xǐhuan huà xiǎohuā.",
+        phraseEn: "She likes drawing little flowers.",
+        words: [["她们", "tāmen", "they (girls)"], ["她的", "tāde", "her"]],
+        distractors: ["他", "妈"],
+        strokes: [
+          "M28,18 L18,56 L38,74",
+          "M38,36 Q32,64 14,84",
+          "M12,48 L42,42",
+          "M42,48 L84,36 L80,66 L72,60",
+          "M64,18 L64,68",
+          "M50,30 L50,78 Q50,86 66,86 L86,86 L88,74",
+        ],
+      },
+      {
+        char: "好",
+        pinyin: "hǎo",
+        gloss: "good · well",
+        radical: "女 + 子 (mother & child)",
+        story: "Woman 女 beside child 子 — a mom holding her child means GOOD and happy!",
+        phrase: "今天天气真好！",
+        phrasePinyin: "Jīntiān tiānqì zhēn hǎo!",
+        phraseEn: "Today’s weather is so nice!",
+        words: [["你好", "nǐhǎo", "hello"], ["好吃", "hǎochī", "delicious"]],
+        distractors: ["妈", "她"],
+        strokes: [
+          "M30,18 L20,56 L40,74",
+          "M40,36 Q34,64 16,84",
+          "M14,48 L44,42",
+          "M52,22 L80,22 L66,38",
+          "M66,38 L66,84 L56,78",
+          "M48,54 L86,54",
+        ],
+      },
+      {
+        char: "爱",
+        pinyin: "ài",
+        gloss: "love",
+        radical: "爫 + 友 (holding a friend)",
+        story: "A gentle hand on top reaching over a roof to hold 友 (friend) — love!",
+        phrase: "我爱爸爸和妈妈。",
+        phrasePinyin: "Wǒ ài bàba hé māma.",
+        phraseEn: "I love Dad and Mom.",
+        words: [["爱护", "àihù", "care for"], ["可爱", "kě'ài", "cute"]],
+        distractors: ["家", "好"],
+        strokes: [
+          "M68,12 Q48,18 28,20",
+          "M28,24 L34,34",
+          "M48,22 L52,32",
+          "M72,22 L64,34",
+          "M20,38 L18,48",
+          "M20,38 L82,38 L76,48",
+          "M26,54 L76,54",
+          "M48,44 Q38,70 18,86",
+          "M42,64 L70,64 Q56,80 28,88",
+          "M38,68 Q58,80 84,88",
+        ],
+      },
+      {
+        char: "心",
+        pinyin: "xīn",
+        gloss: "heart · feeling",
+        radical: "心 (beating heart)",
+        story: "A cozy cradle stroke with three joyful drops around it — combine 开 + 心 to read 开心 (happy)!",
+        phrase: "今天我很开心。",
+        phrasePinyin: "Jīntiān wǒ hěn kāixīn.",
+        phraseEn: "I feel very happy today.",
+        words: [["开心", "kāixīn", "happy"], ["小心", "xiǎoxīn", "be careful"]],
+        distractors: ["小", "水"],
+        strokes: [
+          "M22,52 L16,70",
+          "M32,46 Q34,76 58,76 L76,76 L74,64",
+          "M50,32 L58,46",
+          "M78,44 L88,60",
+        ],
+      },
+      {
+        char: "书",
+        pinyin: "shū",
+        gloss: "book",
+        radical: "乛 (folded pages)",
+        story: "Two neat folded layers like pages in a book, a spine down the center, and a bookmark dot!",
+        phrase: "我每天晚上看书。",
+        phrasePinyin: "Wǒ měitiān wǎnshang kànshū.",
+        phraseEn: "I read books every evening.",
+        words: [["看书", "kànshū", "read a book"], ["书包", "shūbāo", "backpack"]],
+        distractors: ["水", "门"],
+        strokes: [
+          "M28,24 L68,24 L64,44",
+          "M22,44 L78,44 L74,72 L64,66",
+          "M46,14 L46,88",
+          "M58,18 L68,28",
+        ],
+      },
+      {
+        char: "学",
+        pinyin: "xué",
+        gloss: "learn · study",
+        radical: "子 (child under roof)",
+        story: "Three sparks of ideas above a school roof with a child 子 learning underneath!",
+        phrase: "我在学写中文字。",
+        phrasePinyin: "Wǒ zài xué xiě Zhōngwén zì.",
+        phraseEn: "I am learning to write Chinese characters.",
+        words: [["学习", "xuéxí", "study / learn"], ["上学", "shàngxué", "go to school"]],
+        distractors: ["好", "家"],
+        strokes: [
+          "M28,16 L36,28",
+          "M48,14 L54,26",
+          "M74,16 L64,28",
+          "M20,34 L18,46",
+          "M20,34 L82,34 L76,46",
+          "M32,50 L68,50 L50,62",
+          "M50,62 L50,86 L40,80",
+          "M18,68 L84,68",
+        ],
+      },
+      {
+        char: "上",
+        pinyin: "shàng",
+        gloss: "up · on · go to",
+        radical: "一 (pointing up)",
+        story: "A vertical stem standing UP above the ground line, with a little sign pointing right!",
+        phrase: "山上有一棵大树。",
+        phrasePinyin: "Shānshàng yǒu yì kē dàshù.",
+        phraseEn: "There is a big tree up on the mountain.",
+        words: [["上学", "shàngxué", "go to school"], ["天上", "tiānshàng", "in the sky"]],
+        distractors: ["下", "土"],
+        strokes: [
+          "M48,18 L48,80",
+          "M48,48 L74,48",
+          "M18,80 L84,80",
+        ],
+      },
+      {
+        char: "下",
+        pinyin: "xià",
+        gloss: "down · under",
+        radical: "一 (pointing down)",
+        story: "Flip 上 upside down! The stem hangs DOWN below the top ceiling line.",
+        phrase: "小花在树下。",
+        phrasePinyin: "Xiǎohuā zài shùxià.",
+        phraseEn: "The little flower is under the tree.",
+        words: [["山下", "shānxià", "foot of the hill"], ["上下", "shàngxià", "up and down"]],
+        distractors: ["上", "十"],
+        strokes: [
+          "M18,24 L84,24",
+          "M48,24 L48,86",
+          "M54,48 L74,60",
+        ],
+      },
+      {
+        char: "门",
+        pinyin: "mén",
+        gloss: "door · gate",
+        radical: "门 (two swinging doors)",
+        story: "A tall doorway frame! Dot first, left post, then across the top and down the right side.",
+        phrase: "请开门进来吧。",
+        phrasePinyin: "Qǐng kāimén jìnlái ba.",
+        phraseEn: "Please open the door and come in.",
+        words: [["开门", "kāimén", "open the door"], ["关门", "guānmén", "close the door"]],
+        distractors: ["开", "关"],
+        strokes: [
+          "M28,16 L36,26",
+          "M24,30 L24,86",
+          "M42,24 L76,24 L76,84 L66,78",
+        ],
+      },
+    ],
+  },
+];
+
+const ALL_MANDARIN_CHARS = MANDARIN_UNITS.flatMap((u, ui) =>
+  u.chars.map((c, ci) => ({ ...c, unitIndex: ui, charIndex: ci })),
+);
+const MANDARIN_BY_CHAR = Object.fromEntries(
+  ALL_MANDARIN_CHARS.map((c) => [c.char, c]),
+);
+
+const MANDARIN_RADICAL_QUIZ = [
+  {
+    prompt: "You hear “喝水” (drink water) and “吃饭” (eat). Which radical clue sits on the left of both 吃 and 喝?",
+    speak: "喝水，吃饭",
+    choices: ["口 (mouth)", "艹 (plant)", "木 (wood)"],
+    correct: 0,
+    why: "Both eating and drinking use your mouth, so 口 sits on the left side of 吃 and 喝!",
+  },
+  {
+    prompt: "You hear “花草” (flowers and grass). Which top radical tells your eyes these words are about plants?",
+    speak: "花草",
+    choices: ["日 (sun)", "艹 (grass top)", "门 (door)"],
+    correct: 1,
+    why: "The grass top 艹 sits over 花 (flower) and 草 (grass) like tiny green sprouts.",
+  },
+  {
+    prompt: "Look closely at “妈妈” (mom) and “她” (she). Which radical sits on the left of both characters?",
+    speak: "妈妈，她",
+    choices: ["亻 (person)", "女 (woman)", "土 (soil)"],
+    correct: 1,
+    why: "女 appears on the left of 妈, 她, and 好 — spotting radicals lets you guess what a new character is about!",
+  },
+  {
+    prompt: "In “看书” (read a book), look at the bottom of 看. Which character hides under the hand 手?",
+    speak: "看书",
+    choices: ["目 (eye)", "山 (mountain)", "火 (fire)"],
+    correct: 0,
+    why: "看 puts a hand 手 above an eye 目 — shading your eyes to look and read!",
+  },
+];
+
+const MANDARIN_STORIES = [
+  {
+    title: "春天的山和花",
+    titlePinyin: "Chūntiān de shān hé huā",
+    titleEn: "Spring Mountains and Flowers",
+    helper: "Helper words: 的 (de, of) · 了 (le, happened) · 和 (hé, and) · 在 (zài, at)",
+    lines: [
+      {
+        zh: "冬天去了，春天来了。",
+        py: "Dōngtiān qù le, chūntiān lái le.",
+        en: "Winter has gone, and spring has come.",
+      },
+      {
+        zh: "天上有大日，山上有小草。",
+        py: "Tiānshàng yǒu dà rì, shānshàng yǒu xiǎocǎo.",
+        en: "There is a big sun in the sky, and little grass on the mountain.",
+      },
+      {
+        zh: "土里开了一朵、二朵、三朵小花。",
+        py: "Tǔ lǐ kāi le yì duǒ, èr duǒ, sān duǒ xiǎohuā.",
+        en: "One, two, three little flowers bloomed from the soil.",
+      },
+      {
+        zh: "我去看花，心里好开心！",
+        py: "Wǒ qù kàn huā, xīnlǐ hǎo kāixīn!",
+        en: "I went to see the flowers, and my heart felt so happy!",
+      },
+    ],
+    q: "Which clue in the story shows that winter is over?",
+    choices: [
+      "春天来了，土里开了小花 (Spring arrived and little flowers bloomed)",
+      "天冷了，快关门 (It got cold, close the door)",
+      "我吃了一口饭 (I ate a bite of rice)",
+    ],
+    correct: 0,
+    why: "Both “冬天去了，春天来了” and the blooming flowers in the soil prove winter has ended!",
+  },
+  {
+    title: "我爱我的家",
+    titlePinyin: "Wǒ ài wǒ de jiā",
+    titleEn: "I Love My Home",
+    helper: "Helper words: 们 (men, plural) · 一起 (yìqǐ, together) · 真 (zhēn, really)",
+    lines: [
+      {
+        zh: "我家里有爸爸、妈妈和我。",
+        py: "Wǒ jiālǐ yǒu bàba, māma hé wǒ.",
+        en: "In my home there are Dad, Mom, and me.",
+      },
+      {
+        zh: "妈妈开门，我们一起回家。",
+        py: "Māma kāimén, wǒmen yìqǐ huíjiā.",
+        en: "Mom opens the door, and we go home together.",
+      },
+      {
+        zh: "我用小手洗好手，再来吃饭、喝水。",
+        py: "Wǒ yòng xiǎoshǒu xǐhǎo shǒu, zài lái chīfàn, hēshuǐ.",
+        en: "I wash my little hands well, then come eat and drink water.",
+      },
+      {
+        zh: "我爱爸爸和妈妈，我家真好！",
+        py: "Wǒ ài bàba hé māma, wǒ jiā zhēn hǎo!",
+        en: "I love Dad and Mom — my home is wonderful!",
+      },
+    ],
+    q: "What did the speaker do right BEFORE eating and drinking water?",
+    choices: [
+      "爬高山 (Climbed a mountain)",
+      "洗好小手 (Washed their little hands)",
+      "看月亮 (Looked at the moon)",
+    ],
+    correct: 1,
+    why: "Sentence 3 says “我用小手洗好手，再来吃饭、喝水” — wash hands first, then eat!",
+  },
+  {
+    title: "开门看天空",
+    titlePinyin: "Kāimén kàn tiānkōng",
+    titleEn: "Open the Door to Look at the Sky",
+    helper: "Helper words: 问 (wèn, ask) · 啊 (a, exclamation) · 亮 (liàng, bright)",
+    lines: [
+      {
+        zh: "天黑了，爸爸说：“来，开门看天上！”",
+        py: "Tiān hēi le, bàba shuō: “Lái, kāimén kàn tiānshàng!”",
+        en: "When it got dark, Dad said, “Come, open the door and look at the sky!”",
+      },
+      {
+        zh: "我和他一起走到门口。",
+        py: "Wǒ hé tā yìqǐ zǒu dào ménkǒu.",
+        en: "He and I walked together to the doorway.",
+      },
+      {
+        zh: "天上有一个大月亮，山下很安静。",
+        py: "Tiānshàng yǒu yí gè dà yuèliang, shānxià hěn ānjìng.",
+        en: "There was a big moon in the sky, and below the hill it was quiet.",
+      },
+      {
+        zh: "我看了一会儿，关门回家看书。",
+        py: "Wǒ kàn le yíhuìr, guānmén huíjiā kànshū.",
+        en: "I looked for a while, then closed the door and went inside to read.",
+      },
+    ],
+    q: "How do you know this story happens at night?",
+    choices: [
+      "天上有大月亮，天黑了 (It got dark and there was a big moon in the sky)",
+      "小草在土里长大了 (Little grass grew in the soil)",
+      "我们去上学 (We went to school)",
+    ],
+    correct: 0,
+    why: "“天黑了” (sky got dark) and “大月亮” (big moon) are the two text clues for nighttime!",
+  },
+  {
+    title: "看书真开心",
+    titlePinyin: "Kànshū zhēn kāixīn",
+    titleEn: "Reading Is So Fun",
+    helper: "Helper words: 给 (gěi, to/for) · 新 (xīn, new) · 字 (zì, character)",
+    lines: [
+      {
+        zh: "她拿来一本新书给我看。",
+        py: "Tā nálái yì běn xīn shū gěi wǒ kàn.",
+        en: "She brought a new book for me to read.",
+      },
+      {
+        zh: "书里有高山、大火、小水和小花。",
+        py: "Shūlǐ yǒu gāoshān, dàhuǒ, xiǎoshuǐ hé xiǎohuā.",
+        en: "Inside the book are tall mountains, big fire, little streams, and little flowers.",
+      },
+      {
+        zh: "我大声读给她听，她说：“你学得真好！”",
+        py: "Wǒ dàshēng dú gěi tā tīng, tā shuō: “Nǐ xué de zhēn hǎo!”",
+        en: "I read aloud for her to hear, and she said, “You are learning so well!”",
+      },
+      {
+        zh: "我认识了十个字，心里真开心！",
+        py: "Wǒ rènshi le shí gè zì, xīnlǐ zhēn kāixīn!",
+        en: "I recognized ten characters, and I felt so happy!",
+      },
+    ],
+    q: "Why did she tell the reader “你学得真好”?",
+    choices: [
+      "Because the reader read the story aloud clearly and recognized characters",
+      "Because the reader closed the door",
+      "Because it was winter outside",
+    ],
+    correct: 0,
+    why: "Sentence 3 shows the reader read aloud for her to hear (“我大声读给她听”), and recognized ten characters!",
+  },
+];
+
+// Interactive offline-safe Mandarin reading & writing studio (#mandarin).
+const zhUI = {
+  strokeStep: 0,
+  strokeTimer: null,
+  quizIndex: 0,
+  quizKind: "listen", // "listen" | "radical"
+  quizChoice: -1,
+  quizHint: false,
+  storyChoice: -1,
+  voiceNote: "",
+  inkPaths: [],
+  drawing: false,
+};
+
+function freshMandarin() {
+  return {
+    unit: 0,
+    mode: "meet",
+    charIndex: 0,
+    storyIndex: 0,
+    pinyin: true,
+    guideMode: "ghost",
+    known: {},
+    traced: {},
+    matched: {},
+    storiesDone: {},
+  };
+}
+
+function cleanMandarin(raw) {
+  const m = freshMandarin();
+  if (!raw || typeof raw !== "object") return m;
+  m.unit = clampInt(raw.unit, 0, MANDARIN_UNITS.length - 1);
+  if (["meet", "write", "quiz", "story"].includes(raw.mode)) m.mode = raw.mode;
+  m.charIndex = clampInt(
+    raw.charIndex,
+    0,
+    MANDARIN_UNITS[m.unit].chars.length - 1,
+  );
+  m.storyIndex = clampInt(raw.storyIndex, 0, MANDARIN_STORIES.length - 1);
+  if (typeof raw.pinyin === "boolean") m.pinyin = raw.pinyin;
+  if (["ghost", "stroke", "blank"].includes(raw.guideMode))
+    m.guideMode = raw.guideMode;
+  for (const item of ALL_MANDARIN_CHARS) {
+    const ch = item.char;
+    if (raw.known?.[ch] === true) m.known[ch] = true;
+    if (raw.matched?.[ch] === true) m.matched[ch] = true;
+    const tr = raw.traced?.[ch];
+    if (Number.isInteger(tr) && tr > 0 && tr < 500) m.traced[ch] = tr;
+  }
+  MANDARIN_STORIES.forEach((_, i) => {
+    if (raw.storiesDone?.[i] === true) m.storiesDone[i] = true;
+  });
+  return m;
+}
+
+function stopMandarinMedia() {
+  if (zhUI.strokeTimer) {
+    clearInterval(zhUI.strokeTimer);
+    zhUI.strokeTimer = null;
+  }
+  try {
+    if (typeof speechSynthesis !== "undefined") speechSynthesis.cancel();
+  } catch {}
+}
+
+function speakMandarin(text) {
+  zhUI.voiceNote = "";
+  try {
+    if (
+      typeof speechSynthesis === "undefined" ||
+      typeof SpeechSynthesisUtterance === "undefined"
+    ) {
+      zhUI.voiceNote =
+        "This browser has no built-in voice. Use Pinyin or have a grown-up read the Mandarin aloud.";
+      return false;
+    }
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "zh-CN";
+    u.rate = 0.84;
+    const voices = speechSynthesis.getVoices ? speechSynthesis.getVoices() : [];
+    const zhVoice =
+      voices.find((v) => /^zh[-_]CN/i.test(v.lang)) ||
+      voices.find((v) => /^zh/i.test(v.lang));
+    if (zhVoice) u.voice = zhVoice;
+    speechSynthesis.speak(u);
+    return true;
+  } catch {
+    zhUI.voiceNote =
+      "Voice playback is unavailable offline here. Read the Pinyin or ask a grown-up to say it aloud.";
+    return false;
+  }
+}
+
+function currentZhUnit() {
+  return MANDARIN_UNITS[state.mandarin.unit] || MANDARIN_UNITS[0];
+}
+
+function currentZhChar() {
+  const unit = currentZhUnit();
+  const idx = clampInt(state.mandarin.charIndex, 0, unit.chars.length - 1);
+  return unit.chars[idx];
+}
+
+function zhUnitProgress(unit) {
+  const m = state.mandarin;
+  return unit.chars.filter(
+    (c) => m.known[c.char] || m.traced[c.char] || m.matched[c.char],
+  ).length;
+}
+
+function zhMasterySummary() {
+  const m = state.mandarin;
+  return {
+    known: Object.keys(m.known).length,
+    traced: Object.keys(m.traced).length,
+    matched: Object.keys(m.matched).length,
+    stories: Object.keys(m.storiesDone).length,
+  };
+}
+
+function strokeStartPoint(d) {
+  const m = /^M\s*([0-9.]+)[,\s]+([0-9.]+)/.exec(d);
+  return m ? [Number(m[1]), Number(m[2])] : [50, 50];
+}
+
+function strokeSvgMarkup(item, upto, animateLast) {
+  const total = item.strokes.length;
+  const shown = upto === 0 ? total : Math.min(upto, total);
+  const ghosts = item.strokes
+    .map(
+      (d) =>
+        '<path d="' +
+        d +
+        '" fill="none" stroke="#d5ddd0" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>',
+    )
+    .join("");
+  const active = item.strokes
+    .slice(0, shown)
+    .map((d, i) => {
+      const isLatest = i === shown - 1;
+      const cls = isLatest && animateLast ? "zhStrokeAnim" : "";
+      const color = isLatest ? "#24594a" : "#1e3531";
+      return (
+        '<path d="' +
+        d +
+        '" class="' +
+        cls +
+        '" fill="none" stroke="' +
+        color +
+        '" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>'
+      );
+    })
+    .join("");
+  const dots = item.strokes
+    .slice(0, shown)
+    .map((d, i) => {
+      const [x, y] = strokeStartPoint(d);
+      const isLatest = i === shown - 1;
+      return (
+        '<circle cx="' +
+        x +
+        '" cy="' +
+        y +
+        '" r="' +
+        (isLatest ? 5.6 : 4.3) +
+        '" fill="' +
+        (isLatest ? "#b95816" : "#50645d") +
+        '"/>' +
+        '<text x="' +
+        x +
+        '" y="' +
+        (y + 2.4) +
+        '" text-anchor="middle" font-size="6.4" font-weight="800" fill="#ffffff">' +
+        (i + 1) +
+        "</text>"
+      );
+    })
+    .join("");
+  return (
+    '<svg viewBox="0 0 100 100" class="zhSvg" role="img" aria-label="Stroke order for ' +
+    esc(item.char) +
+    ', showing ' +
+    shown +
+    " of " +
+    total +
+    ' strokes">' +
+    '<rect x="2" y="2" width="96" height="96" rx="4" fill="#fffdf7" stroke="#b9c6b2" stroke-width="1.5"/>' +
+    '<line x1="50" y1="2" x2="50" y2="98" stroke="#d9e0d3" stroke-width="1" stroke-dasharray="3,3"/>' +
+    '<line x1="2" y1="50" x2="98" y2="50" stroke="#d9e0d3" stroke-width="1" stroke-dasharray="3,3"/>' +
+    '<line x1="2" y1="2" x2="98" y2="98" stroke="#e8ede3" stroke-width="0.9" stroke-dasharray="3,3"/>' +
+    '<line x1="98" y1="2" x2="2" y2="98" stroke="#e8ede3" stroke-width="0.9" stroke-dasharray="3,3"/>' +
+    ghosts +
+    active +
+    dots +
+    "</svg>"
+  );
+}
+
+function zhCharStrip(unit) {
+  const m = state.mandarin;
+  return (
+    '<div class="zhCharGrid" role="group" aria-label="Characters in this unit">' +
+    unit.chars
+      .map((c, i) => {
+        const done = m.known[c.char] || m.traced[c.char] || m.matched[c.char];
+        const on = i === m.charIndex;
+        return (
+          '<button class="zhCharTile' +
+          (on ? " on" : "") +
+          (done ? " done" : "") +
+          '" data-act="zhChar" data-val="' +
+          i +
+          '" aria-pressed="' +
+          on +
+          '"><span class="hanzi">' +
+          esc(c.char) +
+          "</span>" +
+          (m.pinyin ? "<small>" + esc(c.pinyin) + "</small>" : "") +
+          (done ? '<i class="zhTick" aria-label="practiced">✓</i>' : "") +
+          "</button>"
+        );
+      })
+      .join("") +
+    "</div>"
+  );
+}
+
+function zhMeetView(unit, item) {
+  const m = state.mandarin;
+  const known = Boolean(m.known[item.char]);
+  const wordsHtml = item.words
+    .map(
+      ([w, py, en]) =>
+        '<button class="zhWordChip" data-act="zhSpeak" data-val="' +
+        esc(w) +
+        '"><span class="hanzi">' +
+        esc(w) +
+        "</span>" +
+        (m.pinyin ? " <small>" + esc(py) + "</small>" : "") +
+        " <small>· " +
+        esc(en) +
+        "</small></button>",
+    )
+    .join("");
+  return (
+    zhCharStrip(unit) +
+    '<section class="panel"><div class="zhMeetGrid">' +
+    '<div class="zhBigCard"><div class="mizige"><span class="hanzi zhHeroChar" lang="zh-Hans">' +
+    esc(item.char) +
+    "</span></div>" +
+    (m.pinyin ? '<p class="pinyin">' + esc(item.pinyin) + "</p>" : "") +
+    '<p class="zhGloss">' +
+    esc(item.gloss) +
+    "</p>" +
+    '<div class="btnrow">' +
+    button("Listen to word", "zhSpeak", item.char, "primary") +
+    button("Try writing it", "zhMode", "write") +
+    "</div></div>" +
+    '<div class="zhMeetBody">' +
+    '<p class="eyebrow">Picture &amp; radical clue</p>' +
+    "<h3>" +
+    esc(item.radical) +
+    "</h3><p>" +
+    esc(item.story) +
+    "</p>" +
+    '<div class="inset zhPhraseBox"><p class="zhSentence" lang="zh-Hans">' +
+    esc(item.phrase) +
+    "</p>" +
+    (m.pinyin ? '<p class="small">' + esc(item.phrasePinyin) + "</p>" : "") +
+    '<p class="caption">' +
+    esc(item.phraseEn) +
+    "</p>" +
+    button("Hear this sentence", "zhSpeak", item.phrase) +
+    "</div>" +
+    '<p class="eyebrow mt">Everyday words you know</p><div class="chips">' +
+    wordsHtml +
+    "</div>" +
+    (zhUI.voiceNote ? '<p class="hint" role="status">' + esc(zhUI.voiceNote) + "</p>" : "") +
+    '<div class="btnrow mt">' +
+    button(
+      known ? "I can read " + item.char + " ✓" : "Mark " + item.char + " as I can read it",
+      "zhToggleKnown",
+      item.char,
+      known ? "on" : "primary",
+      'aria-pressed="' + known + '"',
+    ) +
+    button(
+      "Next character",
+      "zhChar",
+      (m.charIndex + 1) % unit.chars.length,
+    ) +
+    "</div></div></div></section>"
+  );
+}
+
+function zhWriteView(unit, item) {
+  const m = state.mandarin;
+  const total = item.strokes.length;
+  const stepLabel =
+    zhUI.strokeStep === 0
+      ? "All " + total + " strokes"
+      : "Stroke " + zhUI.strokeStep + " of " + total;
+  const tracedCount = m.traced[item.char] || 0;
+  const guides = [
+    ["ghost", "Trace ghost"],
+    ["stroke", "One stroke at a time"],
+    ["blank", "From memory"],
+  ]
+    .map(([k, l]) =>
+      button(
+        l,
+        "zhGuide",
+        k,
+        m.guideMode === k ? "on" : "",
+        'aria-pressed="' + (m.guideMode === k) + '"',
+      ),
+    )
+    .join("");
+  return (
+    zhCharStrip(unit) +
+    '<section class="panel"><div class="zhWriteHead"><div><h2>Write <span class="hanzi" lang="zh-Hans">' +
+    esc(item.char) +
+    "</span>" +
+    (m.pinyin ? " (" + esc(item.pinyin) + ")" : "") +
+    " · " +
+    esc(item.gloss) +
+    '</h2><p class="small">Follow the orange dot and numbers 1 to ' +
+    total +
+    ". Top to bottom, left to right.</p></div>" +
+    button("Listen", "zhSpeak", item.char) +
+    '</div><div class="zhWriteGrid">' +
+    '<div class="zhDemoCol"><p class="eyebrow">1. Watch stroke order</p>' +
+    '<div id="zhStrokeDemo">' +
+    strokeSvgMarkup(item, zhUI.strokeStep, Boolean(zhUI.strokeTimer || zhUI.strokeStep > 0)) +
+    '</div><div class="btnrow">' +
+    button(zhUI.strokeTimer ? "Pause" : "Play strokes", "zhStrokePlay", "", "primary") +
+    button("Next stroke", "zhStrokeNext", "") +
+    button("Show all", "zhStrokeAll", "") +
+    '</div><p class="caption">' +
+    esc(stepLabel) +
+    "</p></div>" +
+    '<div class="zhPadCol"><p class="eyebrow">2. Trace with your finger or stylus</p>' +
+    '<div class="zhPadWrap"><canvas id="zhCanvas" width="320" height="320" aria-label="Writing practice grid for ' +
+    esc(item.char) +
+    '"></canvas></div>' +
+    '<div class="chips" role="group" aria-label="Tracing guide mode">' +
+    guides +
+    '</div><div class="btnrow">' +
+    button("Undo stroke", "zhUndo", "") +
+    button("Clear pad", "zhClear", "") +
+    button(
+      tracedCount ? "Practiced " + tracedCount + "× ✓ (+1)" : "I practiced writing " + item.char + "!",
+      "zhMarkTraced",
+      item.char,
+      "primary",
+    ) +
+    "</div></div></div></section>"
+  );
+}
+
+function zhQuizChoices(item, unit) {
+  const pool = [item.char];
+  for (const d of item.distractors || []) {
+    if (!pool.includes(d)) pool.push(d);
+  }
+  for (const c of unit.chars) {
+    if (pool.length >= 3) break;
+    if (!pool.includes(c.char)) pool.push(c.char);
+  }
+  // Deterministic rotation per character index so answer isn't always first
+  const shift = (item.charIndex + state.mandarin.unit) % pool.length;
+  return pool.slice(shift).concat(pool.slice(0, shift));
+}
+
+function zhQuizView(unit) {
+  const m = state.mandarin;
+  const kindTabs =
+    '<div class="tabs">' +
+    button(
+      "Hear & spot the character",
+      "zhQuizKind",
+      "listen",
+      zhUI.quizKind === "listen" ? "on" : "",
+      'aria-pressed="' + (zhUI.quizKind === "listen") + '"',
+    ) +
+    button(
+      "Radical detective",
+      "zhQuizKind",
+      "radical",
+      zhUI.quizKind === "radical" ? "on" : "",
+      'aria-pressed="' + (zhUI.quizKind === "radical") + '"',
+    ) +
+    "</div>";
+  if (zhUI.quizKind === "radical") {
+    const idx = clampInt(zhUI.quizIndex, 0, MANDARIN_RADICAL_QUIZ.length - 1);
+    const q = MANDARIN_RADICAL_QUIZ[idx];
+    const ok = zhUI.quizChoice === q.correct;
+    return (
+      kindTabs +
+      '<section class="panel"><p class="eyebrow">Radical detective · ' +
+      (idx + 1) +
+      " of " +
+      MANDARIN_RADICAL_QUIZ.length +
+      '</p><p class="stem">' +
+      esc(q.prompt) +
+      "</p>" +
+      button("Hear the Mandarin words", "zhSpeak", q.speak) +
+      '<div class="mt">' +
+      q.choices
+        .map((c, i) =>
+          button(
+            c,
+            "zhRadicalPick",
+            i,
+            "choice" + (zhUI.quizChoice === i ? " on" : ""),
+            'aria-pressed="' + (zhUI.quizChoice === i) + '"',
+          ),
+        )
+        .join("") +
+      "</div>" +
+      (zhUI.quizChoice >= 0
+        ? feed(
+            ok
+              ? "Yes! " + q.why
+              : "Look closely at the shared side or top part of those characters and try again.",
+            ok,
+          )
+        : "") +
+      '<div class="btnrow">' +
+      button(
+        "Next detective clue",
+        "zhQuizNext",
+        "",
+        ok ? "primary" : "",
+      ) +
+      "</div></section>"
+    );
+  }
+  const idx = clampInt(zhUI.quizIndex, 0, unit.chars.length - 1);
+  const item = unit.chars[idx];
+  const opts = zhQuizChoices(item, unit);
+  const chosenChar = zhUI.quizChoice >= 0 ? opts[zhUI.quizChoice] : "";
+  const ok = chosenChar === item.char;
+  return (
+    kindTabs +
+    '<section class="panel"><p class="eyebrow">Sound-to-character match · ' +
+    (idx + 1) +
+    " of " +
+    unit.chars.length +
+    "</p><h2>Which character matches what you hear?</h2>" +
+    '<p>Tap <b>Listen</b> to hear an everyday Mandarin word and sentence you already know, then spot the character!</p>' +
+    '<div class="btnrow">' +
+    button("Listen to the word", "zhSpeak", item.char + "。" + item.phrase, "primary") +
+    button(zhUI.quizHint ? "Hide clue" : "Show clue", "zhQuizHint", "") +
+    "</div>" +
+    (zhUI.quizHint || m.pinyin
+      ? '<p class="inset"><b>Clue:</b> ' +
+        (m.pinyin ? esc(item.pinyin) + " · " : "") +
+        esc(item.gloss) +
+        (zhUI.quizHint ? " — " + esc(item.story) : "") +
+        "</p>"
+      : "") +
+    (zhUI.voiceNote ? '<p class="hint">' + esc(zhUI.voiceNote) + "</p>" : "") +
+    '<div class="zhQuizChoices">' +
+    opts
+      .map(
+        (ch, i) =>
+          '<button class="zhChoiceCard' +
+          (zhUI.quizChoice === i ? " on" : "") +
+          '" data-act="zhListenPick" data-val="' +
+          i +
+          '" aria-pressed="' +
+          (zhUI.quizChoice === i) +
+          '"><span class="hanzi" lang="zh-Hans">' +
+          esc(ch) +
+          "</span></button>",
+      )
+      .join("") +
+    "</div>" +
+    (zhUI.quizChoice >= 0
+      ? feed(
+          ok
+            ? "Spot on! " +
+                item.char +
+                " (" +
+                item.pinyin +
+                ", " +
+                item.gloss +
+                ") — " +
+                item.story
+            : "Good try! Look closely at the shape clue: " + item.story,
+          ok,
+        )
+      : "") +
+    '<div class="btnrow">' +
+    button("Next word", "zhQuizNext", "", ok ? "primary" : "") +
+    "</div></section>"
+  );
+}
+
+function zhStoryView() {
+  const m = state.mandarin;
+  const idx = clampInt(m.storyIndex, 0, MANDARIN_STORIES.length - 1);
+  const st = MANDARIN_STORIES[idx];
+  const ok = zhUI.storyChoice === st.correct;
+  const done = Boolean(m.storiesDone[idx]);
+  const fullText = st.title + "。" + st.lines.map((l) => l.zh).join("");
+  const storyTabs =
+    '<div class="tabs">' +
+    MANDARIN_STORIES.map((s, i) =>
+      button(
+        (m.storiesDone[i] ? "✓ " : "") + s.title,
+        "zhStory",
+        i,
+        i === idx ? "on" : "",
+        'aria-pressed="' + (i === idx) + '"',
+      ),
+    ).join("") +
+    "</div>";
+  const linesHtml = st.lines
+    .map(
+      (line) =>
+        '<div class="zhStoryLine"><div class="zhStoryText"><p class="zhSentence" lang="zh-Hans">' +
+        esc(line.zh) +
+        "</p>" +
+        (m.pinyin ? '<p class="small">' + esc(line.py) + "</p>" : "") +
+        '<p class="caption">' +
+        esc(line.en) +
+        "</p></div>" +
+        button("Hear line", "zhSpeak", line.zh) +
+        "</div>",
+    )
+    .join("");
+  return (
+    storyTabs +
+    '<section class="panel plum"><div class="studioTop"><div><p class="eyebrow">Mini-story · Tap any line to hear it</p><h2 lang="zh-Hans">' +
+    esc(st.title) +
+    "</h2>" +
+    (m.pinyin ? '<p class="small">' + esc(st.titlePinyin) + " · " + esc(st.titleEn) + "</p>" : '<p class="small">' + esc(st.titleEn) + "</p>") +
+    "</div>" +
+    button("Read whole story aloud", "zhSpeak", fullText, "primary") +
+    '</div><p class="hint mt">' +
+    esc(st.helper) +
+    "</p>" +
+    linesHtml +
+    '</section><section class="panel"><h3>Reading Detective check</h3><p class="stem">' +
+    esc(st.q) +
+    "</p>" +
+    st.choices
+      .map((c, i) =>
+        button(
+          c,
+          "zhStoryPick",
+          i,
+          "choice" + (zhUI.storyChoice === i ? " on" : ""),
+          'aria-pressed="' + (zhUI.storyChoice === i) + '"',
+        ),
+      )
+      .join("") +
+    (zhUI.storyChoice >= 0
+      ? feed(
+          ok
+            ? "Great reading detective work! " + st.why
+            : "Re-read or tap a line above to find the clue in the story.",
+          ok,
+        )
+      : "") +
+    '<div class="btnrow mt">' +
+    button(
+      done ? "I read this story aloud ✓" : "Mark story read aloud",
+      "zhStoryDone",
+      idx,
+      done ? "on" : "primary",
+      'aria-pressed="' + done + '"',
+    ) +
+    "</div></section>"
+  );
+}
+
+function mandarinRoom() {
+  const m = state.mandarin;
+  const unit = currentZhUnit();
+  const item = currentZhChar();
+  const sum = zhMasterySummary();
+  const unitTabs =
+    '<div class="chips" role="group" aria-label="Mandarin units">' +
+    MANDARIN_UNITS.map((u, i) =>
+      button(
+        u.title + " (" + zhUnitProgress(u) + "/" + u.chars.length + ")",
+        "zhUnit",
+        i,
+        i === m.unit ? "on" : "",
+        'aria-pressed="' + (i === m.unit) + '"',
+      ),
+    ).join("") +
+    "</div>";
+  const modeTabs =
+    '<div class="tabs" role="group" aria-label="Mandarin practice modes">' +
+    [
+      ["meet", "1. Meet & Listen 认一认"],
+      ["write", "2. Trace & Write 写一写"],
+      ["quiz", "3. Listen & Spot 找字"],
+      ["story", "4. Mini-Stories 读一读"],
+    ]
+      .map(([k, l]) =>
+        button(l, "zhMode", k, m.mode === k ? "on" : "", 'aria-pressed="' + (m.mode === k) + '"'),
+      )
+      .join("") +
+    "</div>";
+  const body =
+    m.mode === "meet"
+      ? zhMeetView(unit, item)
+      : m.mode === "write"
+        ? zhWriteView(unit, item)
+        : m.mode === "quiz"
+          ? zhQuizView(unit)
+          : zhStoryView();
+  return (
+    head(
+      "Mandarin reading & writing · 中文",
+      "Read & write everyday Mandarin",
+      "You already speak Mandarin every day! Connect the words in your ear to the characters on the page — listen, trace, spot radicals, and read mini-stories.",
+    ) +
+    '<section class="panel green"><div class="studioTop"><div><p class="eyebrow">My Mandarin progress</p><p><b>' +
+    sum.known +
+    "</b> characters read · <b>" +
+    sum.traced +
+    "</b> traced · <b>" +
+    sum.matched +
+    "</b> matched by ear · <b>" +
+    sum.stories +
+    " / " +
+    MANDARIN_STORIES.length +
+    "</b> mini-stories</p></div>" +
+    button(
+      m.pinyin ? "Pinyin: ON (hide to test reading)" : "Pinyin: OFF (show Pinyin)",
+      "zhPinyin",
+      "",
+      m.pinyin ? "on" : "",
+      'aria-pressed="' + m.pinyin + '"',
+    ) +
+    "</div>" +
+    unitTabs +
+    "</section>" +
+    modeTabs +
+    body +
+    '<div class="btnrow">' +
+    button("Try the Mandarin adaptive trail", "path", "mandarin", "primary") +
+    goButton("Back to home", "home") +
+    "</div>"
+  );
+}
+
+function drawZhPad() {
+  const canvas = $("#zhCanvas");
+  if (!canvas || !canvas.getContext) return;
+  const ctx = canvas.getContext("2d");
+  const size = 320;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  if (canvas.width !== size * dpr) {
+    canvas.width = size * dpr;
+    canvas.height = size * dpr;
+  }
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, size, size);
+
+  // 米字格 grid background
+  ctx.fillStyle = "#fffdf7";
+  ctx.fillRect(0, 0, size, size);
+  ctx.strokeStyle = "#b9c6b2";
+  ctx.lineWidth = 2;
+  ctx.strokeRect(2, 2, size - 4, size - 4);
+  ctx.save();
+  ctx.setLineDash([6, 6]);
+  ctx.strokeStyle = "#d5dfd0";
+  ctx.lineWidth = 1.2;
+  ctx.beginPath();
+  ctx.moveTo(size / 2, 2);
+  ctx.lineTo(size / 2, size - 2);
+  ctx.moveTo(2, size / 2);
+  ctx.lineTo(size - 2, size / 2);
+  ctx.stroke();
+  ctx.strokeStyle = "#e6ece1";
+  ctx.beginPath();
+  ctx.moveTo(2, 2);
+  ctx.lineTo(size - 2, size - 2);
+  ctx.moveTo(size - 2, 2);
+  ctx.lineTo(2, size - 2);
+  ctx.stroke();
+  ctx.restore();
+
+  const item = currentZhChar();
+  const mode = state.mandarin.guideMode;
+  const scale = size / 100;
+  if (mode !== "blank") {
+    ctx.save();
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    if (mode === "ghost") {
+      // Faint character underlay + subtle guide strokes
+      ctx.fillStyle = "rgba(36, 89, 74, 0.13)";
+      ctx.font =
+        '600 215px "PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif';
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(item.char, size / 2, size / 2 + 8);
+    } else if (mode === "stroke") {
+      const targetIdx = Math.min(zhUI.inkPaths.length, item.strokes.length - 1);
+      item.strokes.forEach((d, idx) => {
+        if (typeof Path2D === "undefined") return;
+        const p = new Path2D(d);
+        ctx.save();
+        ctx.scale(scale, scale);
+        ctx.strokeStyle =
+          idx === targetIdx
+            ? "rgba(36, 89, 74, 0.55)"
+            : idx < targetIdx
+              ? "rgba(30, 53, 49, 0.22)"
+              : "rgba(180, 192, 174, 0.25)";
+        ctx.lineWidth = idx === targetIdx ? 8 : 6;
+        ctx.stroke(p);
+        ctx.restore();
+        if (idx === targetIdx) {
+          const [sx, sy] = strokeStartPoint(d);
+          ctx.fillStyle = "#b95816";
+          ctx.beginPath();
+          ctx.arc(sx * scale, sy * scale, 7, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      });
+    }
+    ctx.restore();
+  }
+
+  // User's drawn ink strokes
+  ctx.save();
+  ctx.strokeStyle = "#163e37";
+  ctx.lineWidth = 10;
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  for (const stroke of zhUI.inkPaths) {
+    if (!stroke.length) continue;
+    ctx.beginPath();
+    ctx.moveTo(stroke[0][0], stroke[0][1]);
+    for (let i = 1; i < stroke.length; i++) ctx.lineTo(stroke[i][0], stroke[i][1]);
+    if (stroke.length === 1) ctx.lineTo(stroke[0][0] + 0.5, stroke[0][1] + 0.5);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function initMandarinCanvas() {
+  const canvas = $("#zhCanvas");
+  if (!canvas) return;
+  drawZhPad();
+  if (canvas.dataset.bound === "1") return;
+  canvas.dataset.bound = "1";
+  const pt = (e) => {
+    const r = canvas.getBoundingClientRect();
+    return [((e.clientX - r.left) / r.width) * 320, ((e.clientY - r.top) / r.height) * 320];
+  };
+  canvas.addEventListener("pointerdown", (e) => {
+    e.preventDefault();
+    zhUI.drawing = true;
+    try {
+      canvas.setPointerCapture(e.pointerId);
+    } catch {}
+    zhUI.inkPaths.push([pt(e)]);
+    drawZhPad();
+  });
+  canvas.addEventListener("pointermove", (e) => {
+    if (!zhUI.drawing) return;
+    e.preventDefault();
+    const cur = zhUI.inkPaths[zhUI.inkPaths.length - 1];
+    if (cur) cur.push(pt(e));
+    drawZhPad();
+  });
+  const finish = () => {
+    if (!zhUI.drawing) return;
+    zhUI.drawing = false;
+    drawZhPad();
+  };
+  canvas.addEventListener("pointerup", finish);
+  canvas.addEventListener("pointercancel", finish);
+}
+
+function refreshStrokeDemo() {
+  const demo = $("#zhStrokeDemo");
+  if (!demo) return;
+  const item = currentZhChar();
+  demo.innerHTML = strokeSvgMarkup(
+    item,
+    zhUI.strokeStep,
+    Boolean(zhUI.strokeTimer || zhUI.strokeStep > 0),
+  );
+  const cap = demo.parentElement?.querySelector(".caption");
+  if (cap) {
+    cap.textContent =
+      zhUI.strokeStep === 0
+        ? "All " + item.strokes.length + " strokes"
+        : "Stroke " + zhUI.strokeStep + " of " + item.strokes.length;
+  }
+}
+
+function mandarinAction(action, v, target) {
+  const m = state.mandarin;
+  switch (action) {
+    case "zhUnit": {
+      stopMandarinMedia();
+      m.unit = clampInt(Number(v), 0, MANDARIN_UNITS.length - 1);
+      m.charIndex = 0;
+      zhUI.strokeStep = 0;
+      zhUI.inkPaths = [];
+      zhUI.quizIndex = 0;
+      zhUI.quizChoice = -1;
+      zhUI.quizHint = false;
+      break;
+    }
+    case "zhMode": {
+      stopMandarinMedia();
+      if (["meet", "write", "quiz", "story"].includes(v)) m.mode = v;
+      zhUI.strokeStep = 0;
+      zhUI.inkPaths = [];
+      zhUI.quizChoice = -1;
+      zhUI.quizHint = false;
+      zhUI.storyChoice = -1;
+      break;
+    }
+    case "zhChar": {
+      stopMandarinMedia();
+      const unit = currentZhUnit();
+      m.charIndex = clampInt(Number(v), 0, unit.chars.length - 1);
+      zhUI.strokeStep = 0;
+      zhUI.inkPaths = [];
+      break;
+    }
+    case "zhPinyin":
+      m.pinyin = !m.pinyin;
+      break;
+    case "zhSpeak":
+      speakMandarin(v);
+      if (zhUI.voiceNote) redraw(target);
+      return true;
+    case "zhToggleKnown":
+      if (MANDARIN_BY_CHAR[v]) {
+        if (m.known[v]) delete m.known[v];
+        else m.known[v] = true;
+      }
+      break;
+    case "zhGuide":
+      if (["ghost", "stroke", "blank"].includes(v)) m.guideMode = v;
+      break;
+    case "zhUndo":
+      zhUI.inkPaths.pop();
+      drawZhPad();
+      return true;
+    case "zhClear":
+      zhUI.inkPaths = [];
+      drawZhPad();
+      return true;
+    case "zhMarkTraced":
+      if (MANDARIN_BY_CHAR[v]) {
+        m.traced[v] = Math.min(499, (m.traced[v] || 0) + 1);
+      }
+      break;
+    case "zhStrokeNext": {
+      stopMandarinMedia();
+      const total = currentZhChar().strokes.length;
+      zhUI.strokeStep = zhUI.strokeStep >= total ? 1 : zhUI.strokeStep + 1;
+      refreshStrokeDemo();
+      return true;
+    }
+    case "zhStrokeAll":
+      stopMandarinMedia();
+      zhUI.strokeStep = 0;
+      refreshStrokeDemo();
+      return true;
+    case "zhStrokePlay": {
+      if (zhUI.strokeTimer) {
+        stopMandarinMedia();
+        redraw(target);
+        return true;
+      }
+      const total = currentZhChar().strokes.length;
+      zhUI.strokeStep = 1;
+      zhUI.strokeTimer = setInterval(() => {
+        if (state.route !== "mandarin" || state.mandarin.mode !== "write") {
+          stopMandarinMedia();
+          return;
+        }
+        if (zhUI.strokeStep < total) {
+          zhUI.strokeStep += 1;
+          refreshStrokeDemo();
+        } else {
+          stopMandarinMedia();
+          redraw();
+        }
+      }, 950);
+      redraw(target);
+      return true;
+    }
+    case "zhQuizKind":
+      stopMandarinMedia();
+      zhUI.quizKind = v === "radical" ? "radical" : "listen";
+      zhUI.quizIndex = 0;
+      zhUI.quizChoice = -1;
+      zhUI.quizHint = false;
+      break;
+    case "zhQuizHint":
+      zhUI.quizHint = !zhUI.quizHint;
+      break;
+    case "zhListenPick": {
+      const unit = currentZhUnit();
+      const idx = clampInt(zhUI.quizIndex, 0, unit.chars.length - 1);
+      const item = unit.chars[idx];
+      const opts = zhQuizChoices(item, unit);
+      zhUI.quizChoice = clampInt(Number(v), 0, opts.length - 1);
+      if (opts[zhUI.quizChoice] === item.char) {
+        m.matched[item.char] = true;
+      }
+      break;
+    }
+    case "zhRadicalPick":
+      zhUI.quizChoice = clampInt(Number(v), 0, 2);
+      break;
+    case "zhQuizNext": {
+      stopMandarinMedia();
+      const len =
+        zhUI.quizKind === "radical"
+          ? MANDARIN_RADICAL_QUIZ.length
+          : currentZhUnit().chars.length;
+      zhUI.quizIndex = (zhUI.quizIndex + 1) % len;
+      zhUI.quizChoice = -1;
+      zhUI.quizHint = false;
+      break;
+    }
+    case "zhStory":
+      stopMandarinMedia();
+      m.storyIndex = clampInt(Number(v), 0, MANDARIN_STORIES.length - 1);
+      zhUI.storyChoice = -1;
+      break;
+    case "zhStoryPick":
+      zhUI.storyChoice = clampInt(Number(v), 0, 2);
+      break;
+    case "zhStoryDone": {
+      const idx = clampInt(Number(v), 0, MANDARIN_STORIES.length - 1);
+      if (m.storiesDone[idx]) delete m.storiesDone[idx];
+      else m.storiesDone[idx] = true;
+      break;
+    }
+    default:
+      return false;
+  }
+  redraw(target);
+  return true;
+}
+
 const $ = (s) => document.querySelector(s);
 const KEY = "study-arcade.grade2.work.v2";
 const PROPS = ["stiff", "flexible", "absorbent", "water-resistant"];
@@ -4348,6 +6882,7 @@ function initial() {
     objects: 0,
     daysDone: [],
     tasks: [],
+    mandarin: freshMandarin(),
   };
 }
 const validRoutes = new Set([
@@ -4356,6 +6891,7 @@ const validRoutes = new Set([
   "checkin",
   "basket",
   "shoebox",
+  "mandarin",
 ]);
 const cleanList = (v, max) =>
   Array.isArray(v)
@@ -4433,6 +6969,7 @@ function restore(raw) {
     s.properties[i] = cleanList(obj.properties?.[i], PROPS.length);
   restoreActivities(s, obj);
   s.trail = cleanTrail(obj.trail);
+  s.mandarin = cleanMandarin(obj.mandarin);
   return s;
 }
 let state = initial(),
@@ -4541,6 +7078,7 @@ function menu() {
     ["home", "Home"],
     ["studio", "Project studio"],
     ["practice", "Practice"],
+    ["mandarin", "Mandarin 中文"],
     ["checks", "Readiness"],
     ["explore", "Explore"],
   ];
@@ -4613,7 +7151,7 @@ function practice() {
       "Practice",
       "Choose one short activity. You can come back for a different one tomorrow.",
     ) +
-    `<div class="sectionHead"><h2>Learning trails</h2></div>${trailShelf()}<div class="sectionHead"><h2>Play with numbers</h2></div><div class="grid">${["trade", "facts", "stories", "preview"].map((k) => lessonTile(k, "warm")).join("")}</div><div class="sectionHead"><h2>Read, write & tell</h2></div><div class="grid">${["clue", "books", "words", "memory"].map((k) => lessonTile(k, "lilac")).join("")}</div>`
+    `<div class="sectionHead"><h2>Learning trails</h2></div>${trailShelf()}<div class="sectionHead"><h2>Mandarin reading &amp; writing</h2></div><div class="grid">${tile("Mandarin studio 中文", "Listen, trace characters in a 米字格 grid, and read everyday mini-stories.", "文", "mandarin", "rose")}</div><div class="sectionHead"><h2>Play with numbers</h2></div><div class="grid">${["trade", "facts", "stories", "preview"].map((k) => lessonTile(k, "warm")).join("")}</div><div class="sectionHead"><h2>Read, write & tell</h2></div><div class="grid">${["clue", "books", "words", "memory"].map((k) => lessonTile(k, "lilac")).join("")}</div>`
   );
 }
 function explore() {
@@ -6423,6 +8961,13 @@ function richHome() {
     interestPicker() +
     '</section><div class="grid">' +
     tile(
+      "Mandarin 中文",
+      "Listen, trace stroke order, spot radicals, and read mini-stories.",
+      "文",
+      "mandarin",
+      "rose",
+    ) +
+    tile(
       "Test practice",
       "Try six untimed math and English questions.",
       "✦",
@@ -6726,6 +9271,7 @@ function lessonRoom() {
     words: ["Spell the ten class words", "words"],
     writing: ["Revise my own sentence", "memory"],
     science: ["Try a material test", "matter"],
+    mandarin: ["Open Mandarin studio", "mandarin"],
   }[t.skill];
   return (
     head("Learning trail", p.title, p.why) +
@@ -6940,6 +9486,7 @@ function gradeSnapshot() {
     reviews,
     earlier,
     steps: state.finished.slice().sort(),
+    mandarin: zhMasterySummary(),
   };
 }
 const gradeSync = createReportSync({
@@ -6956,6 +9503,7 @@ const renderers = {
   basket: reviewBasket,
   studio,
   shoebox: shoeboxRoom,
+  mandarin: mandarinRoom,
   practice,
   explore,
   family,
@@ -6974,6 +9522,7 @@ const renderers = {
 };
 function render() {
   if (state.route !== "shoebox") stopBoxPlay();
+  if (state.route !== "mandarin") stopMandarinMedia();
   menu();
   $("#main").innerHTML = renderers[state.route]();
   document.title =
@@ -6983,6 +9532,7 @@ function render() {
     " · Thanksgiving Navigator";
   save();
   if (state.route === "family") gradeSync.refreshUI();
+  if (state.route === "mandarin") initMandarinCanvas();
 }
 function address(route) {
   if (location.hash === "#" + route) return;
@@ -7106,6 +9656,7 @@ function act(action, v, target) {
   if (trailAction(action, v, target)) return;
   if (extraAction(action, v, target)) return;
   if (shoeboxAction(action, v, target)) return;
+  if (mandarinAction(action, v, target)) return;
   switch (action) {
     case "day":
       state.day = n;

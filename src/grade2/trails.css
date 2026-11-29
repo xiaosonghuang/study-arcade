@@ -636,8 +636,221 @@
   .anim-pop,
   .anim-bounce,
   .anim-ltab,
-  .anim-lid {
+  .anim-lid,
+  .zhStrokeAnim {
     animation: none;
+  }
+}
+.hanzi {
+  font-family:
+    "PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei",
+    "Source Han Sans SC", sans-serif;
+}
+.zhCharGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+  gap: 0.5rem;
+  margin: 0.75rem 0;
+}
+.zhCharTile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 0.35rem;
+  min-height: 68px;
+  border-radius: 0.85rem;
+  background: #fffdf8;
+}
+.zhCharTile .hanzi {
+  font-size: 1.85rem;
+  line-height: 1.15;
+  font-weight: 600;
+}
+.zhCharTile small {
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+.zhCharTile.done {
+  border-color: #88ab8c;
+}
+.zhTick {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  font-style: normal;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--moss);
+}
+.zhMeetGrid,
+.zhWriteGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+.zhWriteGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.zhBigCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.mizige {
+  width: 210px;
+  height: 210px;
+  display: grid;
+  place-items: center;
+  border: 2px solid #b9c6b2;
+  border-radius: 0.9rem;
+  background:
+    linear-gradient(
+      to right,
+      transparent calc(50% - 0.5px),
+      #d9e0d3 calc(50% - 0.5px),
+      #d9e0d3 calc(50% + 0.5px),
+      transparent calc(50% + 0.5px)
+    ),
+    linear-gradient(
+      to bottom,
+      transparent calc(50% - 0.5px),
+      #d9e0d3 calc(50% - 0.5px),
+      #d9e0d3 calc(50% + 0.5px),
+      transparent calc(50% + 0.5px)
+    ),
+    #fffdf7;
+}
+.zhHeroChar {
+  font-size: 6.4rem;
+  line-height: 1;
+  color: var(--dark);
+}
+.pinyin {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--moss);
+  margin: 0.55rem 0 0.1rem;
+}
+.zhGloss {
+  font-size: 1.05rem;
+  color: var(--muted);
+  margin: 0 0 0.4rem;
+}
+.zhSentence {
+  font-family:
+    "PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei",
+    sans-serif;
+  font-size: 1.35rem;
+  line-height: 1.5;
+  color: var(--ink);
+  margin-bottom: 0.25rem;
+}
+.zhPhraseBox {
+  margin-top: 0.85rem;
+}
+.zhWordChip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  border-radius: 999px;
+  padding: 0.45rem 0.9rem;
+  background: #fffdf8;
+}
+.zhWordChip .hanzi {
+  font-size: 1.15rem;
+}
+.zhWordChip small {
+  color: var(--muted);
+  font-weight: 500;
+}
+.zhWriteHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.85rem;
+}
+.zhWriteHead h2 {
+  margin-bottom: 0.2rem;
+}
+.zhSvg {
+  display: block;
+  width: min(300px, 100%);
+  height: auto;
+}
+@keyframes zhDraw {
+  from {
+    stroke-dasharray: 220;
+    stroke-dashoffset: 220;
+  }
+  to {
+    stroke-dasharray: 220;
+    stroke-dashoffset: 0;
+  }
+}
+.zhStrokeAnim {
+  animation: zhDraw 0.7s ease-out forwards;
+}
+.zhPadWrap {
+  width: min(320px, 100%);
+  aspect-ratio: 1;
+  border-radius: 0.9rem;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #fffdf7;
+}
+#zhCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+}
+.zhQuizChoices {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0.9rem 0;
+}
+.zhChoiceCard {
+  display: grid;
+  place-items: center;
+  min-height: 112px;
+  border-radius: 1rem;
+  background: #fffdf8;
+}
+.zhChoiceCard .hanzi {
+  font-size: 3.4rem;
+  line-height: 1;
+}
+.zhStoryLine {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.zhStoryLine:last-child {
+  border-bottom: 0;
+}
+.zhStoryText p {
+  margin: 0.15rem 0;
+}
+@media (max-width: 780px) {
+  .zhMeetGrid,
+  .zhWriteGrid {
+    grid-template-columns: 1fr;
+  }
+  .zhStoryLine {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
 @media (max-width: 520px) {

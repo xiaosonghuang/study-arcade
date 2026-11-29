@@ -8,8 +8,9 @@ const PATH_ORDER = [
   "words",
   "writing",
   "science",
+  "mandarin",
 ];
-const SUBJECT_ICONS = ["✿", "±", "▦", "◇", "⌕", "Aa", "✎", "☀"];
+const SUBJECT_ICONS = ["✿", "±", "▦", "◇", "⌕", "Aa", "✎", "☀", "文"];
 const PAPER = [
   "I made my poster or diorama",
   "I wrote my paragraph",

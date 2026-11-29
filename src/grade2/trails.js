@@ -263,6 +263,13 @@ function richHome() {
     interestPicker() +
     '</section><div class="grid">' +
     tile(
+      "Mandarin 中文",
+      "Listen, trace stroke order, spot radicals, and read mini-stories.",
+      "文",
+      "mandarin",
+      "rose",
+    ) +
+    tile(
       "Test practice",
       "Try six untimed math and English questions.",
       "✦",
@@ -566,6 +573,7 @@ function lessonRoom() {
     words: ["Spell the ten class words", "words"],
     writing: ["Revise my own sentence", "memory"],
     science: ["Try a material test", "matter"],
+    mandarin: ["Open Mandarin studio", "mandarin"],
   }[t.skill];
   return (
     head("Learning trail", p.title, p.why) +

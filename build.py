@@ -54,7 +54,7 @@ illustrations = [
     "data:image/jpeg;base64," + base64.b64encode((grade / f"scene-{n}.jpg").read_bytes()).decode("ascii")
     for n in range(1, 5)
 ]
-script_order = ["data.js", "quest-data.js", "trail-math.js", "trail-words.js", "trail-interests.js", "trail-state.js", "core.js", "lessons.js", "adventure.js", "shoebox.js", "trails.js", "trail-actions.js", "trail-report.js", "app.js"]
+script_order = ["data.js", "quest-data.js", "trail-math.js", "trail-words.js", "trail-interests.js", "trail-state.js", "mandarin-data.js", "mandarin.js", "core.js", "lessons.js", "adventure.js", "shoebox.js", "trails.js", "trail-actions.js", "trail-report.js", "app.js"]
 fieldbook = (grade / "page.html").read_text()
 fieldbook = fieldbook.replace("@@LIVE_COMMON@@",learner_live)
 fieldbook = fieldbook.replace("@@ART@@", json.dumps(illustrations))
