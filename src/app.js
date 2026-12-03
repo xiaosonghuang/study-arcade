@@ -3,7 +3,7 @@ const id = key => document.getElementById(key);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const labels = {computing:'Computer science',math:'Math',english:'English',science:'Science'};
 const quizRoom = {computing:'computing',math:'math',poetry:'english',science:'science'};
-const pageNames = {home:'Workshop',learn:'Learning studio',...labels,plan:'My plan',progress:'My progress',sheet:'School-return sheet',rehearsal:'Mixed rehearsal'};
+const pageNames = {inequalities:'Inequality Studio',home:'Workshop',learn:'Learning studio',...labels,plan:'My plan',progress:'My progress',sheet:'School-return sheet',rehearsal:'Mixed rehearsal'};
 const blurbs = {computing:'Build a site and steer a sprite.',math:'Snap tiles into equivalent expressions.',english:'Find the line that makes a poem work.',science:'Build molecules and balance atoms.'};
 const colors = {computing:'#d7d0f6',math:'#f4c6a3',english:'#f3d987',science:'#afdbd1'};
 const artwork = {
@@ -187,7 +187,7 @@ function route(scroll=true){
  document.querySelectorAll('section.room').forEach(el=>{el.classList.toggle('active',el.id===k);});
  document.querySelectorAll('.nav nav a').forEach(el=>{const dest=el.hash.slice(1),active=dest===k||dest==='home'&&Object.hasOwn(labels,k)||k==='rehearsal'&&dest==='home'||k==='sheet'&&dest==='plan';if(active)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current');});
  if(Object.hasOwn(labels,k)&&state.lastRoom!==k){state.lastRoom=k;save(false);}
- if(k==='learn')renderLearning();if(k==='progress')renderGuideProgress();if(k==='home')home();if(k==='plan')planner();if(k==='sheet')sheet();if(k==='progress')mastery();if(k==='rehearsal')rehearsal();
+ if(k==='inequalities')renderInequalities();if(k==='learn')renderLearning();if(k==='progress')renderGuideProgress();if(k==='home')home();if(k==='plan')planner();if(k==='sheet')sheet();if(k==='progress')mastery();if(k==='rehearsal')rehearsal();
  document.title=pageNames[k]+' · Study Arcade';if(scroll){window.scrollTo(0,0);id('workspace').focus({preventScroll:true});if(pendingTopic&&pendingTopic.room===k){const item=pendingTopic;pendingTopic=null;requestAnimationFrame(()=>openLesson(item.topic,k));}}
 }
 function restoreAll(){for(const k of Object.keys(quizRoom))quizRender(k);fields();window.dispatchEvent(new Event('restore-labs'));route(false);}

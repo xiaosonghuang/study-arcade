@@ -22,6 +22,7 @@ function familySnapshot() {
     blocks:{all:taskIDs(tasks),done:taskIDs(tasks.filter(t=>state.checks['block-'+t.id])),
       started:taskIDs(tasks.filter(t=>!state.checks['block-'+t.id]&&evidence(t)))},
     guide:learningState().ledger,school:schoolSnapshot(),schoolNext:upcomingSchool(),checkin:learningState().checkin ? {tricky:learningState().checkin.tricky,at:learningState().checkin.at} : null,
+    inequalities:inequalitySummary(),
     notes:Object.values(state.notes).filter(v=>v.trim()).length,
     labs:permittedLabs.filter(k=>Object.hasOwn(state.labs,k)),exam};
 }

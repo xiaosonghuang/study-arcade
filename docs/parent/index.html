@@ -228,6 +228,7 @@ const GuideSkills = (() => {
     add(out.blocks.all, out.blocks.done);
     out.notes = boundedCount(s.notes, Number.MAX_SAFE_INTEGER) ?? 0;
     out.labs = [...ids(s.labs)].filter(lab => labs.has(lab));
+    out.inequalities = s.inequalities && boundedCount(s.inequalities.solved,8) !== null ? {solved:s.inequalities.solved, score:boundedCount(s.inequalities.score,8)} : null;
     out.exam = s.exam && typeof s.exam.done === 'boolean' ? {
       done:s.exam.done, answered:boundedCount(s.exam.answered,6), score:boundedCount(s.exam.score,6)
     } : null;
@@ -403,6 +404,7 @@ const GuideSkills = (() => {
     const row = (term, value) => terms.append(h('dt',term),h('dd',value));
     row('Last study activity',stamp(device.activity));
     row('Report received',stamp(device.received));
+    if(device.inequalities)row('Alpha #15 practice',device.inequalities.solved+' of 8 lesson checks solved'+(device.inequalities.score===null?'':' · Mixed check '+device.inequalities.score+'/8'));
     row('Notebook',plural(device.notes,'written entry','written entries'));
     row('Labs used',device.labs.length ? device.labs.map(x => labs.get(x)).join(' · ') : 'None reported');
     card.append(h('h3',label(device.id)),h('p',questionTotal(device,'tried') + ' tried · ' + questionTotal(device,'solved') + ' solved · ' + plural(device.blocks.done.size,'checked block'),'count'),terms);

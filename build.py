@@ -29,6 +29,7 @@ def inline_json(data):
     return json.dumps(data,ensure_ascii=False,separators=(",",":")).replace("</","<\\/")
 catalog = [{key:g[key] for key in ("id","room","title","skill","coach")} for g in guides]
 shared = load("guide-shared.js").replace("@@GUIDE_CATALOG@@",inline_json(catalog))
+scripts.append(load("inequalities.js").replace("@@INEQUALITY_UNITS@@",inline_json(json.loads(load("inequalities.json")))))
 page = load("shell.html")
 for key, value in {"CSS":"\n".join(fonts)+"\n"+load("style.css"), "ROOMS":"\n".join(sections),
                    "GUIDES":inline_json(guides),"GUIDE_SHARED":shared,"LEARNING":load("learning.js")+"\n"+load("lesson-panel.js"),

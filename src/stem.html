@@ -3,6 +3,7 @@
   <p class="eyebrow">Math room</p>
   <h1>Algebra tiles</h1>
   <p class="intro">Build a rectangle, count its tiles, and give the same area two names. Can you run the pattern backward?</p>
+  <p><a class="primary" href="#inequalities">Practice inequalities for Alpha #15 →</a></p>
   <article class="card">
     <h2>Rectangle lab</h2>
     <p>A long tile has area <strong>x</strong>. A small square has area <strong>1</strong>. The tiles in one row form a group. Count all the rows to expand, or find equal rows to factor.</p>
@@ -121,3 +122,18 @@
 
 .stem-builder-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.8rem;margin:1rem 0}.stem-builder-grid>div{border:1px solid #aaa6c0;border-radius:.55rem;padding:.8rem}.stem-builder-grid h3{margin:.15rem 0 .55rem}.stem-controls button,.stem-actions button,#stem-builder input,#stem-builder select{min-height:44px}.stem-board{padding:.75rem;border:1px dashed currentColor;border-radius:.45rem}.stem-equation{font-size:clamp(1rem,2.5vw,1.32rem);font-weight:700;font-variant-numeric:tabular-nums}.stem-terms dt{font-weight:bold}.stem-terms dd{margin:0 0 .65rem}.stem-molecule,.stem-ball{box-sizing:border-box}.stem-circle{width:1.75em;height:1.75em;border-radius:50%;display:inline-grid;place-items:center;font-weight:bold;margin:.1em}.stem-actions button{cursor:pointer}.stem-checklist{display:grid;gap:.6rem;margin:1rem 0}.stem-checklist label{display:flex;gap:.6rem;align-items:baseline}.stem-grid-note{margin-top:.75rem}
 </style>
+
+<section class="room" id="inequalities">
+  <a class="back" href="#math">← Math room</a><p class="eyebrow">Math · Alpha #15 practice</p>
+  <h1>Inequality Studio</h1>
+  <p class="intro">Start with “Read the arrow.” Choose a lesson for a worked example or take the eight-question mixed check.</p>
+  <div class="actions" aria-label="Practice mode"><button id="ineqLessons">Lessons</button><button id="ineqMixed">Mixed check</button></div>
+  <article class="card" id="ineqPanel" tabindex="-1"></article>
+  <details class="card"><summary>Explore a number line</summary>
+    <p>Predict whether zero is a solution. Change the boundary or symbol to test your prediction.</p>
+    <label>Boundary <input id="ineqBoundary" type="range" min="-5" max="5" value="2"></label>
+    <label>Comparison <select id="ineqSign"><option>&lt;</option><option>≤</option><option>&gt;</option><option>≥</option></select></label>
+    <div class="ineqTrack" aria-hidden="true"><i></i><b></b></div><div class="ineqTicks" aria-hidden="true"><span>−6</span><span>0</span><span>6</span></div>
+    <p id="ineqLineText" aria-live="polite"></p>
+  </details>
+</section>

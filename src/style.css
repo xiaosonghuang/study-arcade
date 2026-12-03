@@ -21,3 +21,12 @@ main{padding-block:32px 40px;min-height:74vh}.room{display:none}.room.active{dis
 .subject-guides{background:#f1edf6;border-radius:12px;padding:.9rem 1.15rem;margin:1rem 0}.subject-guides>div{margin-top:.45rem}.subject-guides button{font-size:.9rem}.skill-list{list-style:none;padding:0}.skill-list li{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.25rem .6rem;border-bottom:1px solid var(--line);padding:.3rem 0}.skill-list span{font-size:.9rem;color:var(--muted)}
 @media(max-width:700px){.today-guide{grid-template-columns:1fr}.nav{flex-wrap:wrap;justify-content:flex-start;gap:.25rem .6rem;padding-block:.5rem}.nav nav{flex-wrap:wrap}.nav nav a{min-height:44px;display:flex;align-items:center}.studio-tools{grid-template-columns:1fr}.guide-actions>*{min-width:0}}
 @media print{.subject-guides,.today-guide,.guide-actions{display:none}}
+#inequalities .actions button[aria-pressed=true]{background:#44365e;color:white}
+#ineqPanel .choices button{text-align:left}
+#ineqPanel fieldset{margin:1rem 0;border:1px solid var(--line);border-radius:.7rem;min-width:0}
+#ineqPanel fieldset label{display:block;padding:.4rem}
+.ineqTrack{height:2px;background:#777;position:relative;margin:2rem 12px .5rem}
+.ineqTrack i,.ineqTrack b{position:absolute;background:#604391}
+.ineqTrack i{height:5px;top:-2px}
+.ineqTrack b{width:16px;height:16px;border:3px solid #604391;border-radius:50%;top:-7px;transform:translateX(-50%)}
+.ineqTicks{display:flex;justify-content:space-between;margin:0 7px}

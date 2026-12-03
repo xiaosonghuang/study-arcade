@@ -214,6 +214,15 @@ main{padding-block:32px 40px;min-height:74vh}.room{display:none}.room.active{dis
 .subject-guides{background:#f1edf6;border-radius:12px;padding:.9rem 1.15rem;margin:1rem 0}.subject-guides>div{margin-top:.45rem}.subject-guides button{font-size:.9rem}.skill-list{list-style:none;padding:0}.skill-list li{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.25rem .6rem;border-bottom:1px solid var(--line);padding:.3rem 0}.skill-list span{font-size:.9rem;color:var(--muted)}
 @media(max-width:700px){.today-guide{grid-template-columns:1fr}.nav{flex-wrap:wrap;justify-content:flex-start;gap:.25rem .6rem;padding-block:.5rem}.nav nav{flex-wrap:wrap}.nav nav a{min-height:44px;display:flex;align-items:center}.studio-tools{grid-template-columns:1fr}.guide-actions>*{min-width:0}}
 @media print{.subject-guides,.today-guide,.guide-actions{display:none}}
+#inequalities .actions button[aria-pressed=true]{background:#44365e;color:white}
+#ineqPanel .choices button{text-align:left}
+#ineqPanel fieldset{margin:1rem 0;border:1px solid var(--line);border-radius:.7rem;min-width:0}
+#ineqPanel fieldset label{display:block;padding:.4rem}
+.ineqTrack{height:2px;background:#777;position:relative;margin:2rem 12px .5rem}
+.ineqTrack i,.ineqTrack b{position:absolute;background:#604391}
+.ineqTrack i{height:5px;top:-2px}
+.ineqTrack b{width:16px;height:16px;border:3px solid #604391;border-radius:50%;top:-7px;transform:translateX(-50%)}
+.ineqTicks{display:flex;justify-content:space-between;margin:0 7px}
 </style></head><body>
 <a class="skip" href="#workspace">Skip to workspace</a>
 <header class="sitehead"><div class="frame nav"><a href="#home" class="brand"><span aria-hidden="true" class="mark"><i></i><i></i><i></i><i></i></span>Study Arcade</a><nav aria-label="Main navigation"><a href="#home">Workshop</a><a href="#learn">Learn</a><a href="#plan">My plan</a><a href="#progress">Progress</a></nav></div></header>
@@ -230,7 +239,7 @@ main{padding-block:32px 40px;min-height:74vh}.room{display:none}.room.active{dis
 </section>
 <section id="learn" class="room">
 <a href="#home" class="back">← Workshop</a><h1>Learning studio</h1>
-<div id="guideStart"></div><div id="guideControls"></div><div id="lessonPanel"></div>
+<p><a href="#inequalities">Math · Alpha #15 inequality practice →</a></p><div id="guideStart"></div><div id="guideControls"></div><div id="lessonPanel"></div>
 </section>
 <section class="room" id="computing" aria-labelledby="computing-title">
   <header class="room-head">
@@ -368,6 +377,7 @@ main{padding-block:32px 40px;min-height:74vh}.room{display:none}.room.active{dis
   <p class="eyebrow">Math room</p>
   <h1>Algebra tiles</h1>
   <p class="intro">Build a rectangle, count its tiles, and give the same area two names. Can you run the pattern backward?</p>
+  <p><a class="primary" href="#inequalities">Practice inequalities for Alpha #15 →</a></p>
   <article class="card">
     <h2>Rectangle lab</h2>
     <p>A long tile has area <strong>x</strong>. A small square has area <strong>1</strong>. The tiles in one row form a group. Count all the rows to expand, or find equal rows to factor.</p>
@@ -486,6 +496,21 @@ main{padding-block:32px 40px;min-height:74vh}.room{display:none}.room.active{dis
 
 .stem-builder-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.8rem;margin:1rem 0}.stem-builder-grid>div{border:1px solid #aaa6c0;border-radius:.55rem;padding:.8rem}.stem-builder-grid h3{margin:.15rem 0 .55rem}.stem-controls button,.stem-actions button,#stem-builder input,#stem-builder select{min-height:44px}.stem-board{padding:.75rem;border:1px dashed currentColor;border-radius:.45rem}.stem-equation{font-size:clamp(1rem,2.5vw,1.32rem);font-weight:700;font-variant-numeric:tabular-nums}.stem-terms dt{font-weight:bold}.stem-terms dd{margin:0 0 .65rem}.stem-molecule,.stem-ball{box-sizing:border-box}.stem-circle{width:1.75em;height:1.75em;border-radius:50%;display:inline-grid;place-items:center;font-weight:bold;margin:.1em}.stem-actions button{cursor:pointer}.stem-checklist{display:grid;gap:.6rem;margin:1rem 0}.stem-checklist label{display:flex;gap:.6rem;align-items:baseline}.stem-grid-note{margin-top:.75rem}
 </style>
+
+<section class="room" id="inequalities">
+  <a class="back" href="#math">← Math room</a><p class="eyebrow">Math · Alpha #15 practice</p>
+  <h1>Inequality Studio</h1>
+  <p class="intro">Start with “Read the arrow.” Choose a lesson for a worked example or take the eight-question mixed check.</p>
+  <div class="actions" aria-label="Practice mode"><button id="ineqLessons">Lessons</button><button id="ineqMixed">Mixed check</button></div>
+  <article class="card" id="ineqPanel" tabindex="-1"></article>
+  <details class="card"><summary>Explore a number line</summary>
+    <p>Predict whether zero is a solution. Change the boundary or symbol to test your prediction.</p>
+    <label>Boundary <input id="ineqBoundary" type="range" min="-5" max="5" value="2"></label>
+    <label>Comparison <select id="ineqSign"><option>&lt;</option><option>≤</option><option>&gt;</option><option>≥</option></select></label>
+    <div class="ineqTrack" aria-hidden="true"><i></i><b></b></div><div class="ineqTicks" aria-hidden="true"><span>−6</span><span>0</span><span>6</span></div>
+    <p id="ineqLineText" aria-live="polite"></p>
+  </details>
+</section>
 
 <section id="english" class="room" aria-labelledby="english-room-title">
   <a href="#home" class="back">Back to the arcade</a>
@@ -962,7 +987,7 @@ const id = key => document.getElementById(key);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const labels = {computing:'Computer science',math:'Math',english:'English',science:'Science'};
 const quizRoom = {computing:'computing',math:'math',poetry:'english',science:'science'};
-const pageNames = {home:'Workshop',learn:'Learning studio',...labels,plan:'My plan',progress:'My progress',sheet:'School-return sheet',rehearsal:'Mixed rehearsal'};
+const pageNames = {inequalities:'Inequality Studio',home:'Workshop',learn:'Learning studio',...labels,plan:'My plan',progress:'My progress',sheet:'School-return sheet',rehearsal:'Mixed rehearsal'};
 const blurbs = {computing:'Build a site and steer a sprite.',math:'Snap tiles into equivalent expressions.',english:'Find the line that makes a poem work.',science:'Build molecules and balance atoms.'};
 const colors = {computing:'#d7d0f6',math:'#f4c6a3',english:'#f3d987',science:'#afdbd1'};
 const artwork = {
@@ -1146,7 +1171,7 @@ function route(scroll=true){
  document.querySelectorAll('section.room').forEach(el=>{el.classList.toggle('active',el.id===k);});
  document.querySelectorAll('.nav nav a').forEach(el=>{const dest=el.hash.slice(1),active=dest===k||dest==='home'&&Object.hasOwn(labels,k)||k==='rehearsal'&&dest==='home'||k==='sheet'&&dest==='plan';if(active)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current');});
  if(Object.hasOwn(labels,k)&&state.lastRoom!==k){state.lastRoom=k;save(false);}
- if(k==='learn')renderLearning();if(k==='progress')renderGuideProgress();if(k==='home')home();if(k==='plan')planner();if(k==='sheet')sheet();if(k==='progress')mastery();if(k==='rehearsal')rehearsal();
+ if(k==='inequalities')renderInequalities();if(k==='learn')renderLearning();if(k==='progress')renderGuideProgress();if(k==='home')home();if(k==='plan')planner();if(k==='sheet')sheet();if(k==='progress')mastery();if(k==='rehearsal')rehearsal();
  document.title=pageNames[k]+' · Study Arcade';if(scroll){window.scrollTo(0,0);id('workspace').focus({preventScroll:true});if(pendingTopic&&pendingTopic.room===k){const item=pendingTopic;pendingTopic=null;requestAnimationFrame(()=>openLesson(item.topic,k));}}
 }
 function restoreAll(){for(const k of Object.keys(quizRoom))quizRender(k);fields();window.dispatchEvent(new Event('restore-labs'));route(false);}
@@ -1207,6 +1232,7 @@ function familySnapshot() {
     blocks:{all:taskIDs(tasks),done:taskIDs(tasks.filter(t=>state.checks['block-'+t.id])),
       started:taskIDs(tasks.filter(t=>!state.checks['block-'+t.id]&&evidence(t)))},
     guide:learningState().ledger,school:schoolSnapshot(),schoolNext:upcomingSchool(),checkin:learningState().checkin ? {tricky:learningState().checkin.tricky,at:learningState().checkin.at} : null,
+    inequalities:inequalitySummary(),
     notes:Object.values(state.notes).filter(v=>v.trim()).length,
     labs:permittedLabs.filter(k=>Object.hasOwn(state.labs,k)),exam};
 }
@@ -1980,6 +2006,83 @@ const parentSync=createReportSync({
     initialize();
   }
 })();
+
+const inequalityUnits = [{"title":"Read the arrow","rule":"Decide which numbers work before choosing a direction.","steps":["Read 4 > x from the variable’s side: x is less than 4.","Try 3. The statement 4 > 3 is true, so the shaded side must include 3, to the left.","Try the endpoint. 4 > 4 is false, so put an open circle at 4."],"g":{"prompt":"Which graph represents 7 ≥ x?","options":["Open at 7, shade left","Filled at 7, shade left","Filled at 7, shade right"],"a":1,"why":"7 and every smaller number work.","hint":"Would 7 work? Would 6?"},"f":{"prompt":"Which graph represents −2 < x?","options":["Open at −2, shade right","Filled at −2, shade right","Open at −2, shade left"],"a":0,"why":"Zero works because −2 < 0. The endpoint itself fails.","hint":"Test 0 and then −2."}},{"title":"Compare negative decimals","rule":"Farther left on a number line means smaller, even when the digits look larger.","steps":["For t < −4, rewrite the boundary as −4.000.","−4.01 is one hundredth farther left than −4. It works.","−3.99 is closer to zero than −4. It fails. Equality fails too."],"g":{"prompt":"From −5.2, −5.01, −5, −4.98, choose every value below −5.","options":["−5, −4.98","−5.2, −5.01, −5","−5.2, −5.01"],"a":2,"why":"Only −5.2 and −5.01 are strictly left of −5.","hint":"Imagine moving left from −5 by a hundredth."},"f":{"prompt":"From −2.11, −2.101, −2.10, −2.09, choose every value strictly below −2.1.","options":["−2.10, −2.09","−2.11, −2.101","−2.11, −2.101, −2.10"],"a":1,"why":"Write the boundary as −2.100. Both −2.110 and −2.101 are smaller.","hint":"Pad all four numbers to three decimal places."}},{"title":"Test possible solutions","rule":"Substitute each candidate, keeping parentheses around a negative input.","steps":["Does −3 < 1 − 2x hold for x = −2, 2, or 4?","At −2, the right side is 1 − 2(−2) = 5. Yes. At 2 it equals −3. Equality fails.","At 4 it equals −7. Is −3 less than −7? No. Only −2 works."],"g":{"prompt":"Test −1, 0, and 2 in 2 < 5 − 3x. Which work?","options":["−1 and 0","0 and 2","All three"],"a":0,"why":"The right sides are 8, 5, and −1. Only the first two exceed 2.","hint":"Make three rows, one for each candidate."},"f":{"prompt":"Test −2, 1, and 3 in −1 ≥ 3 − 4x. Which work?","options":["−2 only","3 only","1 and 3"],"a":2,"why":"The right sides are 11, −1, and −9. Equality at 1 counts.","hint":"Check whether the symbol includes equality."}},{"title":"Undo addition or subtraction","rule":"Keep x on its own by doing the same operation to both sides.","steps":["For x + 5 ≥ 12, subtract 5 from both sides. This leaves x ≥ 7.","The 5 is added to x. Combining x + 5 into 6x would change its value.","Test 7 in the original: 7 + 5 = 12. Use a filled circle at 7 and shade right."],"g":{"prompt":"Solve x − 6 < −2 and choose its graph.","options":["x < −8; open, left","x < 4; open, left","x > 4; open, right"],"a":1,"why":"Add 6 on both sides. A value like 0 works.","hint":"What undoes subtracting 6?"},"f":{"prompt":"Solve x + 9 ≥ 3 and choose its graph.","options":["x ≥ −6; filled, right","x ≥ 12; filled, right","x > −6; open, right"],"a":0,"why":"Subtract 9. Equality is included and 0 works.","hint":"Test your boundary in the original expression."}},{"title":"Divide by a negative","rule":"Multiplying or dividing both sides by a negative reverses their order.","steps":["Start with −24 > −6x. Divide both sides by −6.","The sign reverses: 4 < x. Read from x: x > 4.","Try 5: −24 > −30 is true. Open circle at 4, shade right."],"g":{"prompt":"Solve −20 ≥ −4x. Which graph works?","options":["x ≤ 5; filled, left","x > 5; open, right","x ≥ 5; filled, right"],"a":2,"why":"Division gives 5 ≤ x. Both 5 and 6 work.","hint":"After dividing, write the result in its original left-to-right order first."},"f":{"prompt":"Solve −18 < −3x. Which graph works?","options":["x > 6; open, right","x < 6; open, left","x ≤ 6; filled, left"],"a":1,"why":"Dividing by −3 gives 6 > x. The endpoint 6 fails and 5 works.","hint":"Try 5 in the original as a direction check."}},{"title":"Choose the true statement","rule":"When a value is given, compute each side before comparing.","steps":["If s = 4, then −s − 3 equals −4 − 3 = −7.","That makes −s − 3 < −5 true. The statement s − 3 < −5 is false because 1 < −5 is false.","The minus attached to s means its opposite. If s were −4, then −s would be 4."],"g":{"prompt":"When s = 2, which statement is true?","options":["−s + 1 > 0","s − 4 ≥ 0","−s − 1 < −2"],"a":2,"why":"The left sides are −1, −2, and −3. Only −3 < −2 is true.","hint":"Replace every s, including the s after a minus."},"f":{"prompt":"When r = −3, which statement is true?","options":["−r + 2 ≤ 5","r + 2 > 0","−r − 1 < 0"],"a":0,"why":"The left sides are 5, −1, and 2. Only 5 ≤ 5 is true.","hint":"First write down both r and −r."}},{"title":"Solve in two moves","rule":"Undo addition or subtraction first. Then undo multiplication.","steps":["For 3x − 9 > −24, add 9 to both sides: 3x > −15.","Divide both sides by positive 3. Keep the sign: x > −5.","Use an open circle at −5 and shade right. Check −4: −21 > −24 is true."],"g":{"prompt":"Solve 4x + 8 ≤ −4 and choose the graph.","options":["x ≤ −3; filled, left","x ≤ 1; filled, left","x ≥ −3; filled, right"],"a":0,"why":"Subtract 8 to get 4x ≤ −12, then divide by 4.","hint":"What is −4 minus 8?"},"f":{"prompt":"Solve 5x − 6 ≥ −21 and choose the graph.","options":["x ≥ −3; open, right","x ≤ −3; filled, left","x ≥ −3; filled, right"],"a":2,"why":"Add 6, then divide by 5. At −3 the two sides are equal.","hint":"Work backward through the two operations and test the endpoint."}},{"title":"Build a budget inequality","rule":"Separate the cost paid once from the cost paid for each item.","steps":["A game club has $65. Booking a table costs $17 once. Each player costs $6.","For p players, total cost is 17 + 6p dollars. A spending limit means 17 + 6p ≤ 65.","At 8 players the total is $65. At 9 it is $71. The greatest whole number that works is 8."],"g":{"prompt":"A $90 budget covers a $26 room and $8 per player. Which model and maximum fit?","options":["26p + 8 ≤ 90; 3 players","26 + 8p ≤ 90; 8 players","26 + 8p ≥ 90; 8 players"],"a":1,"why":"The room is charged once. $64 remains for eight players.","hint":"Which cost grows if one more person comes?"},"f":{"prompt":"A team has $84. Delivery costs $12 once, and each shirt costs $9. Which model and maximum fit?","options":["12s + 9 ≤ 84; 6 shirts","12 + 9s ≤ 84; 8 shirts","12 + 9s ≥ 84; 8 shirts"],"a":1,"why":"12 + 9(8) = 84. A ninth shirt would cost $93 including delivery.","hint":"Try buying zero shirts. Which expression leaves only the fixed fee?"}}];
+const inequalityKey = 'inequality-studio';
+const inequalityIndex = n => Number.isInteger(n) && n >= 0 && n < inequalityUnits.length;
+function inequalityState(){
+  const saved = getLab(inequalityKey) || {};
+  const answers = {}, solved = [];
+  inequalityUnits.forEach((unit,i)=>{
+    const answer=saved.answers?.[i];
+    if(Number.isInteger(answer) && answer>=0 && answer<unit.f.options.length)answers[i]=answer;
+    if(saved.solved?.[i]===true)solved[i]=true;
+  });
+  return {unit:inequalityIndex(saved.unit)?saved.unit:0,mode:saved.mode==='mixed'?'mixed':'lessons',
+    solved,answers,graded:saved.graded===true && Object.keys(answers).length===inequalityUnits.length};
+}
+function inequalitySummary(){
+  if(!getLab(inequalityKey))return null;
+  const s=inequalityState();
+  return {solved:s.solved.filter(Boolean).length,score:s.graded?inequalityUnits.filter((u,i)=>s.answers[i]===u.f.a).length:null};
+}
+function renderInequalities(){
+  const s=inequalityState(), unit=inequalityUnits[s.unit], panel=id('ineqPanel');
+  function update(change){
+    Object.assign(s,change);saveLab(inequalityKey,s);renderInequalities();
+  }
+  function switchPanel(change){update(change);panel.focus();}
+  for(const [mode,button] of [['lessons','ineqLessons'],['mixed','ineqMixed']]){
+    id(button).setAttribute('aria-pressed',String(s.mode===mode));
+    id(button).onclick=()=>switchPanel({mode});
+  }
+  if(s.mode==='lessons'){
+    panel.innerHTML='<label>Lesson <select id="ineqUnit">'+inequalityUnits.map((u,i)=>
+      '<option value="'+i+'" '+(i===s.unit?'selected':'')+'>'+ (s.solved[i]?'✓ ':'')+(i+1)+'. '+esc(u.title)+'</option>').join('')+
+      '</select></label><p id="ineqCount"></p><h2>'+esc(unit.title)+'</h2><p>'+esc(unit.rule)+'</p><ol>'+
+      unit.steps.map(step=>'<li>'+esc(step)+'</li>').join('')+'</ol><h3>Your turn</h3><p>'+esc(unit.g.prompt)+'</p><div class="choices">'+
+      unit.g.options.map((o,j)=>'<button data-choice="'+j+'">'+esc(o)+'</button>').join('')+
+      '</div><button id="ineqHint">Show a hint</button> <button id="ineqNext">'+(s.unit===7?'Take the mixed check':'Next lesson →')+'</button><p role="status" id="ineqFeedback"></p>';
+    const count=()=>id('ineqCount').textContent=s.solved.filter(Boolean).length+' of 8 lesson checks solved';
+    count();
+    id('ineqUnit').onchange=e=>update({unit:Number(e.target.value)});
+    id('ineqHint').onclick=()=>id('ineqFeedback').textContent=unit.g.hint;
+    id('ineqNext').onclick=()=>switchPanel(s.unit===7?{mode:'mixed'}:{unit:s.unit+1});
+    for(const b of panel.querySelectorAll('[data-choice]'))b.onclick=()=>{
+      const correct=Number(b.dataset.choice)===unit.g.a;
+      if(correct){
+        s.solved[s.unit]=true;saveLab(inequalityKey,s);count();
+        const option=id('ineqUnit').selectedOptions[0];
+        if(!option.text.startsWith('✓'))option.text='✓ '+option.text;
+      }
+      id('ineqFeedback').textContent=correct?'Yes. '+unit.g.why:'Try again. '+unit.g.hint;
+    };
+  }else{
+    const score=inequalityUnits.filter((u,i)=>s.answers[i]===u.f.a).length;
+    panel.innerHTML='<h2>Mixed check</h2><p>'+ (s.graded?'You answered '+score+' of 8 correctly.':'Try eight fresh problems without hints. You can change your answers before checking.')+'</p>'+
+      inequalityUnits.map((u,i)=>'<fieldset><legend>'+ (i+1)+'. '+esc(u.f.prompt)+'</legend>'+
+        u.f.options.map((o,j)=>'<label><input type="radio" name="ineqQ'+i+'" data-unit="'+i+'" value="'+j+'" '+(s.answers[i]===j?'checked':'')+' '+(s.graded?'disabled':'')+'> '+esc(o)+'</label>').join('')+
+        (s.graded?'<p>'+ (s.answers[i]===u.f.a?'Correct. ':'Correct choice: '+esc(u.f.options[u.f.a])+'. ')+esc(u.f.why)+'</p><button data-review="'+i+'">Review this lesson</button>':'')+'</fieldset>').join('')+
+      '<button id="ineqFinish">'+(s.graded?'Try the check again':'Check my answers')+'</button><p id="ineqFeedback" role="status"></p>';
+    for(const r of panel.querySelectorAll('input'))r.onchange=()=>{s.answers[r.dataset.unit]=Number(r.value);saveLab(inequalityKey,s)};
+    for(const b of panel.querySelectorAll('[data-review]'))b.onclick=()=>switchPanel({mode:'lessons',unit:Number(b.dataset.review)});
+    id('ineqFinish').onclick=()=>{
+      if(s.graded){switchPanel({graded:false,answers:{}});return}
+      if(Object.keys(s.answers).length<8){id('ineqFeedback').textContent='Choose an answer for each question first.';return}
+      switchPanel({graded:true});
+    };
+  }
+  function graph(){
+    const n=Number(id('ineqBoundary').value), op=id('ineqSign').value;
+    const left=op==='<'||op==='≤', closed=op==='≤'||op==='≥', position=(n+6)*100/12;
+    const ray=document.querySelector('.ineqTrack i'), dot=document.querySelector('.ineqTrack b');
+    ray.style.left=(left?0:position)+'%';ray.style.width=(left?position:100-position)+'%';
+    dot.style.left=position+'%';dot.style.background=closed?'#604391':'white';
+    const zero=(n===0)?closed:(left?n>0:n<0);
+    id('ineqLineText').textContent='x '+op+' '+n+' · '+(closed?'Filled':'Open')+' circle at '+n+', shaded '+(left?'left':'right')+'. Zero '+(zero?'is':'is not')+' a solution.';
+  }
+  id('ineqBoundary').oninput=graph;id('ineqSign').onchange=graph;graph();
+}
 
 const guideById = Object.fromEntries(GUIDES.map(u => [u.id,u]));
 const themeNames = {game:'Game design',sports:'Sports',story:'Storytelling',mystery:'Science mystery'};
